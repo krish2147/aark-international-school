@@ -351,7 +351,7 @@
 
   // ---------- gallery: add or remove photos (live straight away) ----------
   const gPanel = el('div', { class: 'aark-ed-ui aark-ed-panel', role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Add photos to the gallery', hidden: '' });
-  gPanel.innerHTML = '<h3>Add photos to the gallery</h3><label class="aark-ed-file">Choose photos<input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif"></label><p class="aark-ed-hint" data-g-files>You can pick several photos at once. They are resized for the web automatically.</p><label class="aark-ed-alt">Event name (required)<input type="text" maxlength="120" data-g="event" placeholder="e.g. Annual Sports Day"></label><label class="aark-ed-alt">Date<input type="text" maxlength="60" data-g="date" placeholder="e.g. 30 Jan 2027"></label><label class="aark-ed-alt">Caption<input type="text" maxlength="240" data-g="caption" placeholder="Optional"></label><p class="aark-ed-hint">Photos go live as soon as they are added: no need to press Publish. To remove one later, click it here in edit mode.</p><div class="aark-ed-row"><button type="button" data-act="cancel">Cancel</button><button type="button" class="is-primary" data-act="add">Add to gallery</button></div>';
+  gPanel.innerHTML = '<h3>Add photos to the gallery</h3><label class="aark-ed-file">Choose photos<input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif"></label><p class="aark-ed-hint" data-g-files>You can pick several photos at once. They are resized for the web automatically.</p><label class="aark-ed-alt">Event name (required)<input type="text" maxlength="120" data-g="event" list="aark-ed-events" placeholder="e.g. Annual Sports Day"><datalist id="aark-ed-events"></datalist></label><label class="aark-ed-alt">Date<input type="text" maxlength="60" data-g="date" placeholder="e.g. 30 Jan 2027"></label><label class="aark-ed-alt">Caption<input type="text" maxlength="240" data-g="caption" placeholder="Optional"></label><p class="aark-ed-hint">Use an existing event name to add photos to that event, or a new name to start a new event. Photos go live as soon as they are added: no need to press Publish. To remove one later, click it here in edit mode.</p><div class="aark-ed-row"><button type="button" data-act="cancel">Cancel</button><button type="button" class="is-primary" data-act="add">Add to gallery</button></div>';
   document.body.appendChild(gPanel);
   const gFile = gPanel.querySelector('input[type=file]');
   const gFiles = gPanel.querySelector('[data-g-files]');
@@ -359,7 +359,13 @@
   const gAdd = gPanel.querySelector('[data-act=add]');
   let gBusy = false;
   const reloadGallery = () => window.AARKGallery && window.AARKGallery.reload();
-  bAdd.addEventListener('click', () => { finishText(); closePhoto(); gPanel.hidden = false; gField('event').focus(); });
+  bAdd.addEventListener('click', () => {
+    finishText(); closePhoto();
+    const dl = gPanel.querySelector('#aark-ed-events');
+    const names = window.AARKGallery && window.AARKGallery.events ? window.AARKGallery.events() : [];
+    dl.replaceChildren(...names.map(n => { const o = document.createElement('option'); o.value = n; return o; }));
+    gPanel.hidden = false; gField('event').focus();
+  });
   gPanel.querySelector('[data-act=cancel]').addEventListener('click', () => { if (!gBusy) gPanel.hidden = true; });
   gFile.addEventListener('change', () => {
     const n = gFile.files ? gFile.files.length : 0;
