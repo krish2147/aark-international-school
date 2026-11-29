@@ -336,12 +336,15 @@
   function seen() { try { return sessionStorage.getItem(NUDGE) === '1'; } catch (e) { return true; } }
   function hideNudge() { nudge.hidden = true; try { sessionStorage.setItem(NUDGE, '1'); } catch (e) { /* ignore */ } }
   if (!seen() && !history.length) {
-    setTimeout(function () {
+    var showNudge = function () {
       if (seen() || root.classList.contains('is-open')) return;
+      // wait while the site popup or the phone menu is open, so the bubble never covers them
+      if (document.querySelector('.aark-popup-overlay') || (document.getElementById('mobile-menu') && !document.getElementById('mobile-menu').hidden)) { setTimeout(showNudge, 2500); return; }
       nudge.hidden = false;
       // tuck the bubble away again after a while so it never sits on top of the page
       setTimeout(function () { if (!nudge.hidden) hideNudge(); }, 12000);
-    }, 4000);
+    };
+    setTimeout(showNudge, 4000);
   }
   root.querySelector('.ac-nudge-open').addEventListener('click', function () { hideNudge(); open(); });
   root.querySelector('.ac-nudge-x').addEventListener('click', hideNudge);
