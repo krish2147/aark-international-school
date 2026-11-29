@@ -30,7 +30,7 @@ const SCHOOL_FACTS = `
 - The school reopens for the 2026–27 session on 6 April 2026 (K–12).
 - Age criteria (age as on 31 May 2026): Nursery 3+, Junior KG (Prep Junior) 4+, Senior KG (Prep Senior) 5+, Grade 1 6+. For other grades, eligibility is confirmed individually by the admissions team.
 - Online applications: Nursery to Grade 8, through the official admission portal (https://aarkintschool-forms.zeroq.net). For Grades 9–12, the admission procedure is completed at the school.
-- Steps: (1) Visit the campus, recommended before applying; (2) Apply online and pay the ₹1,000 non-refundable application processing fee; (3) a short, friendly interaction with the school, not a high-stakes exam; (4) receive the result, complete formalities and confirm the seat.
+- Steps: (1) Visit the campus, recommended before applying; (2) Apply online and pay the ₹1,000 non-refundable application processing fee; (3) a short, friendly interaction with the school, not a high-stakes exam; (4) receive the result, complete formalities (including the mandatory ECS mandate for fees) and confirm the seat.
 - Submitting the form does not by itself confirm admission. Final admission depends on the admission criteria, formalities and seat availability.
 - Before applying: use the child's name exactly as on the Birth Certificate or Passport; keep student and parent documents ready; keep the payment receipt and required hard copies.
 - Documents (published list): application form, birth certificate, Aadhaar documents, residential proof, immunisation details, and previous-school records where applicable.
@@ -40,6 +40,7 @@ const SCHOOL_FACTS = `
 - Grades IX–XII: not published. Parents must contact the school.
 - These are the fees fixed by the Fee Regulation Committee (Vadodara) under the 2024–25 FRC order, unchanged for 2026–27.
 - Admission fee: equivalent to one month's tuition fee where applicable.
+- An ECS mandate (automatic bank debit) for fee payment is mandatory; families complete it at the time of admission.
 - The payment schedule and any other charges must be confirmed with the admissions office before paying.
 - Current admission schemes or offers, if any, are listed on the admissions page; do not describe specific offers.
 
