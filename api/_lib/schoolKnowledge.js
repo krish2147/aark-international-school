@@ -25,17 +25,17 @@ const SCHOOL_FACTS = `
 - Office hours: 9:00 AM – 12:00 PM.
 - Google Maps directions are linked from the Visit & Contact section of the website.
 
-## Admissions 2026–27
-- Admissions are open for K–12 for the 2026–27 session, subject to seat availability.
-- The school reopens for the 2026–27 session on 6 April 2026 (K–12).
-- Age criteria (age as on 31 May 2026): Nursery 3+, Junior KG (Prep Junior) 4+, Senior KG (Prep Senior) 5+, Grade 1 6+. For other grades, eligibility is confirmed individually by the admissions team.
+## Admissions 2027–28
+- Admissions are open for K–12 for the 2027–28 session, subject to seat availability.
+- The 2027–28 session begins in April 2027; the admissions office confirms the exact date. (The current 2026–27 session began on 6 April 2026.)
+- Age criteria (age as on 31 May 2027): Nursery 3+, Junior KG 4+, Senior KG 5+, Grade 1 6+. For other grades, eligibility is confirmed individually by the admissions team.
 - Online applications: Nursery to Grade 8, through the official admission portal (https://aarkintschool-forms.zeroq.net). For Grades 9–12, the admission procedure is completed at the school.
 - Steps: (1) Visit the campus, recommended before applying; (2) Apply online and pay the ₹1,000 non-refundable application processing fee; (3) a short, friendly interaction with the school, not a high-stakes exam; (4) receive the result, complete formalities (including the mandatory ECS (NACH) mandate for fees) and confirm the seat.
 - Submitting the form does not by itself confirm admission. Final admission depends on the admission criteria, formalities and seat availability.
 - Before applying: use the child's name exactly as on the Birth Certificate or Passport; keep student and parent documents ready; keep the payment receipt and required hard copies.
 - Documents (published list): application form, birth certificate, Aadhaar documents, residential proof, immunisation details, and previous-school records where applicable.
 
-## Fees 2026–27 (annual totals)
+## Fees (current 2026–27 annual totals; 2027–28 fees must be confirmed with the admissions office)
 - Nursery ₹45,000; Junior KG ₹45,000; Senior KG ₹45,000; Grades I–VIII ₹50,000 per grade.
 - Grades IX–XII: not published. Parents must contact the school.
 - These are the fees fixed by the Fee Regulation Committee (Vadodara) under the 2024–25 FRC order, unchanged for 2026–27.
