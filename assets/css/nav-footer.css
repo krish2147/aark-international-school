@@ -138,3 +138,6 @@
 @media (max-width:560px){.to-top{width:42px;height:42px;right:calc(24px + env(safe-area-inset-right));bottom:calc(115px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
 @media print{.to-top{display:none}}
+
+/* keep footer headings gold even where a page styles its own h3s (home) */
+.site-footer .footer-column h3{color:var(--v2-color-signal)}
