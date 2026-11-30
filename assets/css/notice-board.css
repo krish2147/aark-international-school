@@ -88,3 +88,10 @@ a.nb-paper:focus-visible{outline:3px solid #fac803;outline-offset:4px}
 .nb-notice .nb-title,.nb-notice .nb-msg,.nb-notice .nb-meta{line-height:var(--rule)}
 .nb-notice .nb-title{font-size:21px}
 .nb-notice .nb-meta{padding-top:0;margin-top:var(--rule)}
+
+/* Calendar notes with an event photo: the date page sits over the photo's corner */
+.nb-cal-top{position:relative;display:block;margin:-8px -6px 22px}
+.nb-cal-top .nb-photo{margin:0;aspect-ratio:16/10}
+.nb-cal-top .nb-cal{position:absolute;left:10px;bottom:-16px;width:66px;margin:0;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.nb-cal-top .nb-cal-d{font-size:26px}
+.nb-cal-top .nb-cal-m{font-size:11px}

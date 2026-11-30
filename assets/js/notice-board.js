@@ -24,8 +24,12 @@
     { id: 'adm', kind: 'admission', title: 'Admissions open for 2027–28', message: 'Apply online for Nursery to Grade 8. Grades 9–12: please apply at the school.', link: 'admissions.html', date: '2026-11-29', cta: 'Apply now' },
     { id: 'fees', kind: 'notice', title: '2027–28 fee structure', message: 'The full fee structure is published. Download the PDF from the Admissions page.', link: 'admissions.html#fees', date: '2026-11-30', cta: 'See fees' },
   ];
-  [['2026-12-24', 'Annual Function', 'Pre-Primary through Grade 11'], ['2027-01-29', 'Annual Sports Day', 'Pre-Primary'], ['2027-01-30', 'Annual Sports Day', 'Grades 1–12'], ['2027-03-20', 'Annual Result Day', 'All grades']]
-    .forEach(([d, t, who]) => { if (day(d).getTime() + DAY / 2 >= now) base.push({ id: 'cal-' + d, kind: 'calendar', title: t, message: who, link: 'circulars.html', date: d, when: d, cta: 'See calendar' }); });
+  const P = 'assets/photos/';
+  [['2026-12-24', 'Annual Function', 'Pre-Primary through Grade 11', P + 'home/13-festival-celebration-640.webp'],
+   ['2027-01-29', 'Annual Sports Day', 'Pre-Primary', P + 'home/03-climbing-wall-640.webp'],
+   ['2027-01-30', 'Annual Sports Day', 'Grades 1–12', P + 'drone/race-start-aerial-640.webp'],
+   ['2027-03-20', 'Annual Result Day', 'All grades', P + 'home/19-debate-team-teachers-640.webp']]
+    .forEach(([d, t, who, photo]) => { if (day(d).getTime() + DAY / 2 >= now) base.push({ id: 'cal-' + d, kind: 'calendar', title: t, message: who, link: 'circulars.html', date: d, when: d, cta: 'See calendar', photo }); });
 
   // Paper styles and pin colours rotate so the board looks hand-pinned.
   const PINS = ['red', 'blue', 'green', 'yellow', 'purple'];
@@ -38,12 +42,14 @@
     const card = link ? el('a', 'nb-paper') : el('div', 'nb-paper');
     if (link) { card.href = link; if (/^https:/i.test(link)) { card.target = '_blank'; card.rel = 'noopener'; } }
     card.appendChild(el('span', 'nb-pin pin-' + PINS[i % PINS.length]));
+    let photo = null;
+    if (it.photo) { photo = el('img', 'nb-photo'); photo.src = it.photo; photo.alt = ''; photo.loading = 'lazy'; photo.decoding = 'async'; }
     if (it.kind === 'calendar') {
+      // A tear-off calendar page, pinned over the corner of the event photo.
       const d = day(it.when), cal = el('span', 'nb-cal');
       cal.append(el('span', 'nb-cal-m', d.toLocaleDateString('en-IN', { month: 'short' })), el('span', 'nb-cal-d', String(d.getDate())), el('span', 'nb-cal-w', d.toLocaleDateString('en-IN', { weekday: 'short' })));
-      card.appendChild(cal);
-    }
-    if (it.photo) { const img = el('img', 'nb-photo'); img.src = it.photo; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; card.appendChild(img); }
+      if (photo) { const top = el('span', 'nb-cal-top'); top.append(photo, cal); card.appendChild(top); } else card.appendChild(cal);
+    } else if (photo) card.appendChild(photo);
     card.appendChild(el('span', 'nb-label', LABEL[it.kind] || LABEL.notice));
     card.appendChild(el('strong', 'nb-title', it.title));
     if (it.message) card.appendChild(el('span', 'nb-msg', it.message));
