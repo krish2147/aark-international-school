@@ -32,3 +32,12 @@ test('admin can list and export one kind of enquiry', async () => {
   await h(createReq({ query: { month: '2026-11', type: 'nope' }, cookieAdmin: true }), bad);
   assert.equal(bad.statusCode, 400);
 });
+
+test('notifications: title required, known types only, links may point at a gallery event', () => {
+  const { item } = sanitize('notices', { title: 'Sports Day photos are up', message: 'See them now', kind: 'photos', link: 'gallery.html?event=sports-day', active: true, extra: 'x' });
+  assert.deepEqual(item, { title: 'Sports Day photos are up', message: 'See them now', kind: 'photos', link: 'gallery.html?event=sports-day', active: true });
+  assert.ok(sanitize('notices', { message: 'no title' }).error);
+  assert.ok(sanitize('notices', { title: 't', kind: 'alert' }).error);
+  assert.ok(sanitize('notices', { title: 't', link: 'javascript:alert(1)' }).error);
+  assert.ok(sanitize('notices', { title: 't', link: 'http://evil.example' }).error);
+});

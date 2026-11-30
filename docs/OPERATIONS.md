@@ -142,3 +142,12 @@ Event, Notice), a title and message, and optionally a button (text + link) and a
 newest popup marked "Show" is used. **Preview** opens the home page with that popup straight away
 (`index.html?popup=<id>`), even if it is not live yet. Updates reach parents only on the website
 (popups, Admissions schemes, Gallery); the school does not collect numbers for broadcasts.
+
+## 11. Notification bell
+
+The bell at the top of every page lists, newest first: items from **Admin → Notifications**
+(type, title, short message, optional link, "Show under the bell now"), live **Schemes**, **new
+Gallery photos** (grouped by event, last 45 days), **upcoming calendar events** (next 60 days,
+from the 2026–27 calendar in `script.js`), and the standing "Admissions open for 2027–28" and
+"fee structure published" notices. Each visitor sees a red count of items their browser has not
+seen; opening the bell clears it. Links may be a site page (with `?event=` or `#section`) or https.

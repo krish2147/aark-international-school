@@ -18,7 +18,7 @@ const { blobToken } = require('./storageEnv');
 
 const SEQ_WIDTH = 6;
 
-const DEFAULT_DB = { staff: [], gallery: [], events: [], schemes: [], fees: [] };
+const DEFAULT_DB = { staff: [], gallery: [], events: [], schemes: [], fees: [], notices: [] };
 
 class StorageError extends Error {
   constructor(message, cause) { super(message); this.name = 'StorageError'; this.cause = cause; }

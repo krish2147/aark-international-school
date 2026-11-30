@@ -6,6 +6,8 @@ const RESOURCES = {
   staff: { text: { name: 120, role: 120, bio: 600 }, urls: ['photoUrl'], required: ['name', 'role'] },
   // Site popups: an announcement of one of these kinds, with an optional photo and button.
   events: { text: { title: 160, message: 600, buttonText: 40 }, choices: { kind: ['admission', 'scheme', 'event', 'notice'] }, links: ['link'], urls: ['photoUrl'], bools: ['active'], required: ['title', 'message'] },
+  // Header notification bell: short items with an optional link.
+  notices: { text: { title: 140, message: 300 }, choices: { kind: ['admission', 'scheme', 'event', 'photos', 'notice'] }, links: ['link'], bools: ['active'], required: ['title'] },
   schemes: { text: { title: 160, description: 800 }, bools: ['active'], required: ['title', 'description'] },
   fees: { text: { className: 80, amount: 80 }, required: ['className', 'amount'] },
 };
@@ -20,9 +22,10 @@ function isBlobImageUrl(value) {
   }
 }
 
-// Popup links: a page on this site (e.g. "admissions.html#fees") or an https URL.
+// Popup and notification links: a page on this site (e.g. "admissions.html#fees",
+// "gallery.html?event=yoga-day") or an https URL.
 function isSafeLink(value) {
-  if (/^[a-z0-9][a-z0-9\-/]*\.html(#[\w-]+)?$/i.test(value)) return true;
+  if (/^[a-z0-9][a-z0-9\-/]*\.html(\?[\w=&-]{1,80})?(#[\w-]+)?$/i.test(value)) return true;
   try {
     return new URL(value).protocol === 'https:';
   } catch {

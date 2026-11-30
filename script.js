@@ -228,3 +228,87 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
   const s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);
 })();
+
+/* Notification bell in the header. Lists, newest first: admin notifications
+   (Admin → Notifications), live schemes, new gallery photos (last 45 days),
+   upcoming school-calendar events (next 60 days), plus the standing
+   admissions and fee-structure notices. A red count shows items this browser
+   has not seen yet; opening the panel marks them seen. Built with DOM APIs
+   (textContent) since titles and messages are admin-entered. */
+(function(){
+  const shell=document.querySelector('.site-header .nav-shell');
+  if(!shell||/admin\.html$/i.test(location.pathname))return;
+  const SEEN='aark_notif_seen';
+  const DAY=864e5,now=Date.now();
+  const read=()=>{try{return JSON.parse(localStorage.getItem(SEEN)||'[]')}catch{return[]}};
+  const write=ids=>{try{localStorage.setItem(SEEN,JSON.stringify(ids.slice(-200)))}catch{}};
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+  const slug=t=>String(t||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const fmt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const safe=l=>/^([a-z0-9][a-z0-9\-/]*\.html(\?[\w=&-]+)?(#[\w-]+)?|https:\/\/[^\s"'<>]+)$/i.test(l||'')?l:'';
+  const KIND={admission:'Admissions',scheme:'Scheme',event:'Event',photos:'Photos',notice:'Notice',calendar:'Coming up'};
+
+  // Standing notices and the school calendar (from the official 2026–27 calendar).
+  const base=[
+    {id:'adm-2027-28',kind:'admission',title:'Admissions open for 2027–28',message:'Apply online for Nursery to Grade 8; Grades 9–12 at the school.',link:'admissions.html',date:'2026-11-29'},
+    {id:'fees-2027-28',kind:'admission',title:'2027–28 fee structure published',message:'See the full fee structure and download the PDF.',link:'admissions.html#fees',date:'2026-11-30'}];
+  const calendar=[['2026-12-24','Annual Function','Pre-Primary through Grade 11'],['2027-01-29','Annual Sports Day','Pre-Primary'],['2027-01-30','Annual Sports Day','Grades 1–12'],['2027-03-20','Annual Result Day','']];
+  calendar.forEach(([d,t,who])=>{const at=new Date(d+'T23:59:59').getTime();if(at>=now&&at-now<60*DAY)base.push({id:'cal-'+d+'-'+slug(t),kind:'calendar',title:t+' · '+fmt(d),message:who,link:'circulars.html',date:d,upcoming:true})});
+
+  // The bell button, just before the menu button.
+  const btn=el('button','notif-btn');btn.type='button';btn.setAttribute('aria-haspopup','true');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','notif-panel');
+  btn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+  const badge=el('span','notif-badge');badge.hidden=true;badge.setAttribute('aria-hidden','true');btn.appendChild(badge);
+  shell.insertBefore(btn,shell.querySelector('.menu-toggle'));
+  const panel=el('div','notif-panel');panel.id='notif-panel';panel.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','Notifications');
+  const head=el('div','notif-head');head.append(el('h2',null,'Notifications'));const x=el('button','notif-close','×');x.type='button';x.setAttribute('aria-label','Close notifications');head.appendChild(x);
+  const list=el('ul','notif-list');
+  const foot=el('a','notif-foot','Follow us on Instagram for more updates');foot.href='https://www.instagram.com/aarkinternational';foot.target='_blank';foot.rel='noopener';
+  panel.append(head,list,foot);document.body.appendChild(panel);
+
+  let items=base.slice();
+  function render(){
+    const seen=new Set(read());
+    items.sort((a,b)=>(b.upcoming?0:1)-(a.upcoming?0:1)||(a.upcoming?String(a.date).localeCompare(b.date):String(b.date).localeCompare(a.date)));
+    list.replaceChildren(...items.map(it=>{
+      const li=el('li','notif-item'+(seen.has(it.id)?'':' is-new'));
+      const link=safe(it.link);const box=link?el('a','notif-link'):el('div','notif-link');
+      if(link){box.href=link;if(/^https:/i.test(link)){box.target='_blank';box.rel='noopener'}}
+      box.append(el('span','notif-kind kind-'+it.kind,KIND[it.kind]||KIND.notice),el('strong',null,it.title));
+      if(it.message)box.appendChild(el('span','notif-msg',it.message));
+      if(it.date&&!it.upcoming)box.appendChild(el('span','notif-date',fmt(it.date)));
+      li.appendChild(box);return li;
+    }));
+    const n=items.filter(it=>!seen.has(it.id)).length;
+    badge.textContent=n>9?'9+':String(n);badge.hidden=!n;
+    btn.setAttribute('aria-label',n?`Notifications, ${n} new`:'Notifications');
+  }
+  function open(){
+    panel.hidden=false;btn.setAttribute('aria-expanded','true');
+    const hd=document.querySelector('.site-header').getBoundingClientRect();panel.style.setProperty('--notif-top',Math.round(Math.max(hd.bottom,0)+8)+'px');
+    write([...new Set([...read(),...items.map(i=>i.id)])]);
+    setTimeout(()=>{badge.hidden=true;btn.setAttribute('aria-label','Notifications')},400);
+    x.focus({preventScroll:true});
+  }
+  function close(focus){
+    if(panel.hidden)return;panel.hidden=true;btn.setAttribute('aria-expanded','false');
+    list.querySelectorAll('.is-new').forEach(li=>li.classList.remove('is-new'));
+    if(focus)btn.focus({preventScroll:true});
+  }
+  btn.addEventListener('click',()=>panel.hidden?open():close());
+  x.addEventListener('click',()=>close(true));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
+  document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!btn.contains(e.target))close()});
+  render();
+
+  // Live items from the admin, fetched once the page has settled.
+  const get=r=>fetch('/api/content/'+r).then(x=>x.json()).then(d=>d&&d.ok&&Array.isArray(d.items)?d.items:[]).catch(()=>[]);
+  setTimeout(()=>Promise.all([get('notices'),get('schemes'),get('gallery')]).then(([notices,schemes,gallery])=>{
+    notices.filter(i=>i.active).forEach(i=>items.push({id:'n-'+i.id,kind:KIND[i.kind]?i.kind:'notice',title:i.title,message:i.message,link:i.link,date:i.createdAt}));
+    schemes.filter(i=>i.active).forEach(i=>items.push({id:'s-'+i.id,kind:'scheme',title:i.title,message:String(i.description||'').slice(0,120),link:'admissions.html#schemes',date:i.createdAt}));
+    const events=new Map();
+    gallery.filter(i=>i.photoUrl&&i.createdAt&&now-new Date(i.createdAt).getTime()<45*DAY).forEach(i=>{const k=slug(i.event)||'more';const e=events.get(k);if(!e)events.set(k,{name:i.event||'School photos',n:1,date:i.createdAt});else{e.n++;if(i.createdAt>e.date)e.date=i.createdAt}});
+    events.forEach((e,k)=>items.push({id:'g-'+k+'-'+String(e.date).slice(0,10),kind:'photos',title:'New photos: '+e.name,message:e.n+' photo'+(e.n>1?'s':'')+' added to the Gallery',link:'gallery.html?event='+k,date:e.date}));
+    render();
+  }),1200);
+})();
