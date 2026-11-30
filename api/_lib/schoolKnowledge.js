@@ -35,11 +35,16 @@ const SCHOOL_FACTS = `
 - Before applying: use the child's name exactly as on the Birth Certificate or Passport; keep student and parent documents ready; keep the payment receipt and required hard copies.
 - Documents (published list): application form, birth certificate, Aadhaar documents, residential proof, immunisation details, and previous-school records where applicable.
 
-## Fees (current 2026–27 annual totals; 2027–28 fees must be confirmed with the admissions office)
-- Nursery ₹45,000; Junior KG ₹45,000; Senior KG ₹45,000; Grades I–VIII ₹50,000 per grade.
-- Grades IX–XII: not published. Parents must contact the school.
-- These are the fees fixed by the Fee Regulation Committee (Vadodara) under the 2024–25 FRC order, unchanged for 2026–27.
-- Admission fee: equivalent to one month's tuition fee where applicable.
+## Fees 2027–28 (annual; new student total includes the one-time admission fee, existing students do not pay it again)
+- Play Group ₹66,840 (new students).
+- Nursery, Junior KG, Senior KG: ₹95,008 new / ₹90,584 existing.
+- Grade I: ₹1,08,900 (new). Grades II–V: ₹1,08,900 new / ₹1,03,984 existing.
+- Grades VI–VIII: ₹1,26,916 new / ₹1,22,000 existing.
+- Grades IX–X: ₹1,37,916 new / ₹1,33,000 existing.
+- Grades XI–XII Science: ₹1,99,916 new / ₹1,95,000 existing. Grade XI Humanities: ₹1,49,916 new / ₹1,45,000 existing.
+- Components: tuition, activity, meals, concept enhancement (Grades VI–XII), admission fee (one month's tuition), imprest.
+- Included: meals, adventure zone, all sports during school hours. Not included: transport, uniform, swimming costume, karate uniform, skates.
+- Online admission form fee: ₹1,000. Fees are subject to the Fee Regulation Committee (FRC), Vadodara.
 - An ECS (NACH) mandate (automatic bank debit) for fee payment is mandatory; families complete it at the time of admission.
 - The payment schedule and any other charges must be confirmed with the admissions office before paying.
 - Current admission schemes or offers, if any, are listed on the admissions page; do not describe specific offers.

@@ -46,7 +46,7 @@ test('streams the answer as plain text with the cached school facts and safe def
 });
 
 test('the knowledge base carries the published fees and contact details, and nothing unverified', () => {
-  for (const fact of ['₹45,000', '₹50,000', '+91 99091 15550', '430650', 'aarkintschool-forms.zeroq.net', 'Grades IX–XII: not published']) assert.ok(SYSTEM_PROMPT.includes(fact), fact);
+  for (const fact of ['₹95,008', '₹1,99,916', '+91 99091 15550', '430650', 'aarkintschool-forms.zeroq.net', 'Play Group ₹66,840']) assert.ok(SYSTEM_PROMPT.includes(fact), fact);
   assert.ok(!SYSTEM_PROMPT.includes('1:1.5'), 'the doubtful ratio from the disclosure sheet is left out');
 });
 

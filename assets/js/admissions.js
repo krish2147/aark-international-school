@@ -1,15 +1,18 @@
 // Admissions page: admin-managed fee rows and active admission schemes.
 (function(){
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  // Fee rows added in the admin (Fees tab) replace the summary table; the
+  // detailed breakdown is hidden then, since it would no longer match.
   fetch('/api/content/fees').then(r=>r.json()).then(data=>{
     if(!data.ok||!data.items||!data.items.length) return;
     const table=document.getElementById('fee-table');
     if(!table) return;
-    const headerRow=table.querySelector('tr');
-    const rows=data.items.map(i=>`<tr><td>${esc(i.className)}</td><td>${esc(i.amount)}</td></tr>`).join('');
-    table.innerHTML='';
-    table.appendChild(headerRow);
-    table.insertAdjacentHTML('beforeend', rows);
+    const body=table.tBodies[0]||table;
+    body.innerHTML=data.items.map(i=>`<tr><th scope="row">${esc(i.className)}</th><td colspan="2">${esc(i.amount)}</td></tr>`).join('');
+    const head=table.tHead&&table.tHead.rows[0];
+    if(head&&head.cells.length===3){head.cells[2].remove();head.cells[1].colSpan=2;head.cells[1].textContent='Fee';}
+    const more=document.querySelector('.fee-breakdown');
+    if(more) more.hidden=true;
   }).catch(()=>{});
   fetch('/api/content/schemes').then(r=>r.json()).then(data=>{
     if(!data.ok||!data.items) return;
