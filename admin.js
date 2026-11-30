@@ -50,6 +50,22 @@
       pill: i => (i.active ? 'Live on site' : 'Hidden'),
       preview: true,
     },
+    notices: {
+      label: 'Notice Board',
+      singular: 'notice',
+      intro: 'Notices are pinned on the Notice Board on the Home page (newest 8) and on the Calendar & Circulars page (all). The board already shows admissions, the fee structure, upcoming calendar events, new gallery photos and live schemes automatically, so add notices here for any other news.',
+      hasPhoto: false,
+      fields: [
+        { key: 'kind', label: 'Type', type: 'select', options: [['notice', 'Notice'], ['admission', 'Admissions'], ['scheme', 'Scheme / offer'], ['event', 'Event'], ['photos', 'Photos']] },
+        { key: 'title', label: 'Title', type: 'text', required: true, placeholder: 'e.g. Sports Day photos are up' },
+        { key: 'message', label: 'Short message (optional)', type: 'textarea' },
+        { key: 'link', label: 'Link (optional)', type: 'text', placeholder: 'e.g. gallery.html?event=sports-day or https://…' },
+        { key: 'active', label: 'Show on the notice board now', type: 'checkbox' },
+      ],
+      title: i => i.title,
+      subtitle: i => [({ admission: 'Admissions', scheme: 'Scheme', event: 'Event', photos: 'Photos', notice: 'Notice' })[i.kind] || 'Notice', i.message].filter(Boolean).join(' · '),
+      pill: i => (i.active ? 'Live on site' : 'Hidden'),
+    },
     schemes: {
       label: 'Schemes',
       singular: 'scheme',
@@ -365,7 +381,7 @@
     try {
       const res = await api('/api/admin/content-history');
       const items = res.versions.map((v, idx) => `<div class="admin-item" data-version="${v.version}"><div class="noimg"></div><div><h3>Version ${v.version}${idx === 0 ? '<span class="pill on">Live</span>' : ''}</h3><p>Saved ${escapeHtml(new Date(v.savedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }))}</p></div><div class="actions">${idx === 0 ? '' : '<button type="button" data-restore>Restore</button>'}</div></div>`).join('');
-      panel.innerHTML = `<h2>Content History</h2><p class="hint">Every save to Gallery, Staff, Popups, Schemes and Fees is kept. Restoring an older version makes a new save; nothing is deleted.</p><p class="admin-status" data-hist-status></p><div class="admin-list">${items || '<p class="hint">No saves yet. The original content from before versioning is kept as version 0.</p>'}</div>`;
+      panel.innerHTML = `<h2>Content History</h2><p class="hint">Every save to Gallery, Staff, Popups, Notice Board, Schemes and Fees is kept. Restoring an older version makes a new save; nothing is deleted.</p><p class="admin-status" data-hist-status></p><div class="admin-list">${items || '<p class="hint">No saves yet. The original content from before versioning is kept as version 0.</p>'}</div>`;
       panel.querySelectorAll('[data-restore]').forEach(btn => btn.addEventListener('click', async () => {
         const version = Number(btn.closest('[data-version]').dataset.version);
         if (!confirm(`Restore version ${version}? The current content stays in the history.`)) return;

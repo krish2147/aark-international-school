@@ -1,0 +1,97 @@
+/* Notice board (assets/js/notice-board.js): a framed cork board with pinned paper notes. */
+.nb-section{padding:clamp(56px,7vw,96px) 16px;background:var(--v2-color-ground,#fbf7f1)}
+.nb-intro{max-width:1180px;margin:0 auto 26px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
+.nb-intro h2{margin:6px 0 0;font-family:var(--v2-font-display,serif);font-size:clamp(32px,4.4vw,52px);line-height:1.05;text-wrap:balance}
+.nb-intro p{margin:0;max-width:420px;color:var(--v2-color-text-soft,#5d5a6c)}
+
+.nb-board{position:relative;max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,28px);border-radius:14px;
+  /* wooden frame */
+  background:linear-gradient(135deg,#8a5a32 0%,#a5713f 18%,#7a4d28 38%,#9b6a3b 62%,#6f4423 100%);
+  box-shadow:0 26px 60px rgba(40,24,10,.28),inset 0 2px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.25)}
+.nb-cork{position:relative;padding:clamp(54px,6vw,70px) clamp(16px,3vw,34px) clamp(26px,3vw,36px);border-radius:6px;
+  background-color:#c89a63;
+  background-image:
+    radial-gradient(circle at 20% 30%,rgba(120,74,30,.35) 0 1.2px,transparent 1.6px),
+    radial-gradient(circle at 70% 60%,rgba(90,52,18,.3) 0 1px,transparent 1.5px),
+    radial-gradient(circle at 40% 80%,rgba(255,235,200,.35) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 85% 15%,rgba(110,66,26,.3) 0 1.4px,transparent 1.8px),
+    radial-gradient(ellipse at 50% 0%,rgba(255,240,210,.35),transparent 60%),
+    radial-gradient(ellipse at 50% 100%,rgba(70,40,12,.25),transparent 60%);
+  background-size:7px 7px,11px 11px,9px 9px,13px 13px,100% 100%,100% 100%;
+  box-shadow:inset 0 4px 14px rgba(60,32,8,.45),inset 0 0 0 1px rgba(60,32,8,.35)}
+
+/* the "NOTICE BOARD" plaque pinned at the top */
+.nb-plaque{position:absolute;top:-6px;left:50%;transform:translateX(-50%) rotate(-1deg);z-index:3;margin:0;padding:10px 26px 8px;
+  background:#fffdf6;color:#2b2140;font:700 clamp(20px,2.6vw,28px)/1 Kalam,"Comic Sans MS",cursive;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 6px 14px rgba(40,24,10,.35)}
+.nb-plaque::before,.nb-plaque::after{content:"";position:absolute;top:-8px;width:58px;height:20px;background:rgba(255,248,214,.75);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.nb-plaque::before{left:-18px;transform:rotate(-24deg)}.nb-plaque::after{right:-18px;transform:rotate(24deg)}
+
+.nb-notes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:30px 26px;align-items:start}
+.nb-note{transform:rotate(var(--tilt,0deg));transition:transform .25s ease}
+.nb-paper{position:relative;display:flex;flex-direction:column;gap:6px;padding:26px 18px 16px;min-height:170px;background:#fffef9;color:#2a2633;text-decoration:none;
+  box-shadow:0 2px 2px rgba(0,0,0,.12),0 12px 22px rgba(50,28,8,.32);border-radius:2px}
+a.nb-paper:hover,a.nb-paper:focus-visible{box-shadow:0 2px 2px rgba(0,0,0,.12),0 20px 34px rgba(50,28,8,.4)}
+.nb-note:has(a.nb-paper:hover),.nb-note:has(a.nb-paper:focus-visible){transform:rotate(0deg) translateY(-4px) scale(1.02)}
+a.nb-paper:focus-visible{outline:3px solid #fac803;outline-offset:4px}
+
+/* push pins */
+.nb-pin{position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 50% 50%,var(--pin) 0 60%,color-mix(in srgb,var(--pin) 60%,#000) 100%);
+  box-shadow:2px 5px 5px rgba(0,0,0,.35)}
+.pin-red{--pin:#d93b3b}.pin-blue{--pin:#2f6fe0}.pin-green{--pin:#2e9b58}.pin-yellow{--pin:#f2c230}.pin-purple{--pin:#7a3db8}
+
+.nb-label{align-self:flex-start;font:800 10.5px/1 var(--v2-font-body,system-ui),sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:3px;background:rgba(0,0,0,.06);color:#5b4a2f}
+.nb-title{font:700 21px/1.15 Kalam,"Comic Sans MS",cursive;color:#1f1b2e}
+.nb-msg{font-size:14px;line-height:1.45;color:#4a4656}
+.nb-meta{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px}
+.nb-date{color:#7c7686}
+.nb-cta{margin-left:auto;font-weight:700;color:#b54a1f}
+
+/* paper types */
+.nb-admission .nb-paper{border-top:8px solid #d9653a}
+.nb-admission .nb-label{background:#fde9e1;color:#a8431d}
+.nb-notice .nb-paper{background-color:#fffef8;background-image:linear-gradient(90deg,transparent 30px,rgba(220,60,60,.35) 30px 31px,transparent 31px),repeating-linear-gradient(transparent 0 25px,rgba(70,120,200,.18) 25px 26px);padding-left:42px}
+.nb-scheme .nb-paper,.nb-event .nb-paper{background:#fff27a;background:linear-gradient(160deg,#fff59a,#ffe868);border-radius:1px 1px 18px 1px/1px 1px 10px 1px}
+.nb-event .nb-paper{background:linear-gradient(160deg,#ffd6e4,#ffc2d6)}
+.nb-scheme .nb-label{background:rgba(120,90,0,.12);color:#6b5200}.nb-event .nb-label{background:rgba(160,40,90,.12);color:#8e2552}
+.nb-photos .nb-paper{padding:14px 14px 16px;background:#fff}
+.nb-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px;background:#eee}
+.nb-photos .nb-label{background:#e3f0ff;color:#1f4f9c}
+.nb-calendar .nb-paper{background:#fff;padding-top:22px}
+.nb-calendar .nb-label{background:#e3f4ea;color:#1f6b45}
+/* tear-off calendar page */
+.nb-cal{align-self:flex-start;display:grid;width:78px;text-align:center;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 #ddd,0 3px 6px rgba(0,0,0,.12);margin-bottom:4px;background:#fff;border:1px solid #e4e0ea}
+.nb-cal-m{background:#d93b3b;color:#fff;font:800 12px/1.9 var(--v2-font-body,system-ui),sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.nb-cal-d{font:700 32px/1.1 var(--v2-font-display,serif);color:#1f1b2e;padding-top:4px}
+.nb-cal-w{font-size:11px;color:#7c7686;padding-bottom:5px;text-transform:uppercase;letter-spacing:.08em}
+
+.nb-more{display:flex;justify-content:center;margin-top:22px}
+.nb-more[hidden]{display:none}
+
+@media(max-width:600px){
+  .nb-section{padding-inline:12px}
+  .nb-board{padding:12px}
+  .nb-cork{padding:52px 14px 24px}
+  .nb-notes{grid-template-columns:1fr;gap:26px}
+  .nb-note{width:88%;justify-self:start}
+  .nb-note:nth-child(even){justify-self:end}
+  .nb-title{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.nb-note{transition:none}}
+
+/* Lined paper: every line of text sits on a ruled line (26px rhythm). */
+.nb-notice .nb-paper{--rule:26px;gap:0;padding-top:var(--rule);padding-bottom:calc(var(--rule) / 2);
+  background-image:linear-gradient(90deg,transparent 30px,rgba(220,60,60,.35) 30px 31px,transparent 31px),repeating-linear-gradient(to bottom,transparent 0 calc(var(--rule) - 1px),rgba(70,120,200,.22) calc(var(--rule) - 1px) var(--rule));
+  background-position:0 0,0 0;background-origin:border-box}
+.nb-notice .nb-label{height:18px;line-height:18px;padding:0 8px;margin-bottom:8px}
+.nb-notice .nb-title,.nb-notice .nb-msg,.nb-notice .nb-meta{line-height:var(--rule)}
+.nb-notice .nb-title{font-size:21px}
+.nb-notice .nb-meta{padding-top:0;margin-top:var(--rule)}
+
+/* Calendar notes with an event photo: the date page sits over the photo's corner */
+.nb-cal-top{position:relative;display:block;margin:-8px -6px 22px}
+.nb-cal-top .nb-photo{margin:0;aspect-ratio:16/10}
+.nb-cal-top .nb-cal{position:absolute;left:10px;bottom:-16px;width:66px;margin:0;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.nb-cal-top .nb-cal-d{font-size:26px}
+.nb-cal-top .nb-cal-m{font-size:11px}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A happy student jumping with a report card in falling confetti">
+<style>
+.jump{animation:jump 1.4s cubic-bezier(.3,0,.4,1) infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}60%{transform:translateY(-16px)}}
+.shadow{transform-box:fill-box;transform-origin:50% 50%;animation:shadow 1.4s cubic-bezier(.3,0,.4,1) infinite}
+@keyframes shadow{0%,100%{transform:scale(1);opacity:.25}50%{transform:scale(.7);opacity:.15}}
+.armup{transform-box:fill-box;transform-origin:0 100%;animation:cheer 1.4s ease-in-out infinite}
+@keyframes cheer{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+.c{animation:fall 3s linear infinite}
+.c:nth-child(2n){animation-duration:3.6s;animation-delay:-1s}
+.c:nth-child(3n){animation-duration:2.6s;animation-delay:-2s}
+.c:nth-child(5n){animation-delay:-.5s}
+@keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(230px) rotate(540deg)}}
+.c{transform-box:fill-box;transform-origin:50% 50%}
+.star{transform-box:fill-box;transform-origin:50% 50%;animation:twinkle 1.6s ease-in-out infinite}
+.star.s2{animation-delay:-.8s}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+.trophy{transform-box:fill-box;transform-origin:50% 100%;animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><radialGradient id="glow" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff4c2"/><stop offset="1" stop-color="#ffc94a"/></radialGradient></defs>
+<rect width="320" height="200" fill="url(#glow)"/>
+<g opacity=".35" stroke="#fff" stroke-width="10"><line x1="160" y1="120" x2="20" y2="-40"/><line x1="160" y1="120" x2="120" y2="-40"/><line x1="160" y1="120" x2="220" y2="-40"/><line x1="160" y1="120" x2="320" y2="-30"/><line x1="160" y1="120" x2="-20" y2="60"/><line x1="160" y1="120" x2="340" y2="70"/></g>
+<rect y="176" width="320" height="24" fill="#e9a52f"/>
+<!-- trophy -->
+<g transform="translate(238 120)"><g class="trophy">
+ <path d="M-16 -36 h32 v10 q0 22 -16 26 q-16 -4 -16 -26 z" fill="#ffcc33" stroke="#c98a10" stroke-width="2"/>
+ <path d="M-16 -30 q-12 0 -10 10 q2 8 12 8 M16 -30 q12 0 10 10 q-2 8 -12 8" fill="none" stroke="#c98a10" stroke-width="3"/>
+ <rect x="-4" y="0" width="8" height="12" fill="#ffcc33" stroke="#c98a10" stroke-width="2"/>
+ <rect x="-14" y="12" width="28" height="10" rx="2" fill="#7a3db8"/>
+ <path d="M0 -28 l3 6 l6 1 l-4.5 4 l1 6 l-5.5 -3 l-5.5 3 l1 -6 l-4.5 -4 l6 -1 z" fill="#fff6c9"/>
+</g></g>
+<ellipse class="shadow" cx="140" cy="180" rx="26" ry="5" fill="#7a4b10"/>
+<!-- student in AARK uniform -->
+<g transform="translate(140 176)"><g class="jump">
+ <line x1="-6" y1="-26" x2="-9" y2="-2" stroke="#1c2a4f" stroke-width="7" stroke-linecap="round"/>
+ <line x1="6" y1="-26" x2="10" y2="-4" stroke="#1c2a4f" stroke-width="7" stroke-linecap="round"/>
+ <ellipse cx="-10" cy="0" rx="7" ry="3.4" fill="#222"/><ellipse cx="12" cy="-2" rx="7" ry="3.4" fill="#222"/>
+ <path d="M-13 -60 Q0 -64 13 -60 L14 -26 L-14 -26 Z" fill="#1c2a4f"/>
+ <path d="M-13 -58 L-14 -42 L14 -42 L13 -58" fill="#3fb4e6" opacity=".9"/>
+ <path d="M-4 -61 L0 -55 L4 -61" stroke="#fff" stroke-width="2" fill="none"/>
+ <line x1="0" y1="-55" x2="0" y2="-40" stroke="#8a3fd1" stroke-width="2"/>
+ <!-- raised arm with report card -->
+ <g class="armup"><path d="M12 -56 L28 -80" stroke="#cf9469" stroke-width="6" stroke-linecap="round"/>
+  <g transform="translate(24 -112) rotate(8)"><rect width="34" height="40" rx="3" fill="#fff" stroke="#1c2a4f" stroke-width="2"/><rect width="34" height="9" rx="3" fill="#7a3db8"/><text x="17" y="31" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#d93b3b">A+</text><line x1="6" y1="14" x2="28" y2="14" stroke="#cbd2e0" stroke-width="2"/></g></g>
+ <path d="M-12 -56 L-26 -74" stroke="#cf9469" stroke-width="6" stroke-linecap="round"/>
+ <circle cy="-74" r="13" fill="#cf9469"/>
+ <path d="M-13 -75 Q-13 -89 0 -89 Q13 -89 13 -75 Q9 -82 0 -82 Q-9 -82 -13 -75 Z" fill="#1a110c"/>
+ <path d="M-6 -76 q2 -3 4 0 M2 -76 q2 -3 4 0" stroke="#1a110c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+ <path d="M-5 -69 Q0 -63 5 -69 Z" fill="#7a2e2e"/>
+ <circle cx="-8" cy="-71" r="2.4" fill="#ff8aa0" opacity=".55"/><circle cx="8" cy="-71" r="2.4" fill="#ff8aa0" opacity=".55"/>
+</g></g>
+<!-- stars -->
+<path class="star" d="M60 60 l4 9 l10 1 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 -1 z" fill="#fff"/>
+<path class="star s2" d="M276 40 l3 7 l7 1 l-5 4 l2 7 l-7 -4 l-7 4 l2 -7 l-5 -4 l7 -1 z" fill="#fff"/>
+<!-- confetti -->
+<g>
+ <rect class="c" x="20" y="0" width="6" height="10" fill="#ff5a5f"/><rect class="c" x="52" y="0" width="5" height="9" fill="#2f7fd8"/>
+ <rect class="c" x="84" y="0" width="6" height="10" fill="#2fbf71"/><rect class="c" x="112" y="0" width="5" height="9" fill="#7a3db8"/>
+ <rect class="c" x="150" y="0" width="6" height="10" fill="#ff5a9a"/><rect class="c" x="182" y="0" width="5" height="9" fill="#2f7fd8"/>
+ <rect class="c" x="206" y="0" width="6" height="10" fill="#ff5a5f"/><rect class="c" x="232" y="0" width="5" height="9" fill="#2fbf71"/>
+ <rect class="c" x="262" y="0" width="6" height="10" fill="#7a3db8"/><rect class="c" x="290" y="0" width="5" height="9" fill="#ff5a9a"/>
+ <rect class="c" x="36" y="0" width="5" height="9" fill="#ffffff"/><rect class="c" x="300" y="0" width="6" height="10" fill="#2f7fd8"/>
+</g>
+</svg>

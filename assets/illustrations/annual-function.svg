@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Two children dancing on a stage">
+<style>
+.bob{animation:bob 1s ease-in-out infinite}
+.bob2{animation:bob 1s ease-in-out infinite .5s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.arm{transform-box:fill-box;animation:wave 1s ease-in-out infinite}
+.arm.l{transform-origin:100% 100%}.arm.r{transform-origin:0% 100%}
+.d{animation-delay:.5s}
+@keyframes wave{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.skirt{transform-box:fill-box;transform-origin:50% 0;animation:twirl 1s ease-in-out infinite}
+@keyframes twirl{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.12)}}
+.note{animation:float 3s ease-in infinite;opacity:0}
+.n2{animation-delay:1s}.n3{animation-delay:2s}
+@keyframes float{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(14px,-70px);opacity:0}}
+.spot{animation:spot 2.4s ease-in-out infinite}
+@keyframes spot{0%,100%{opacity:.32}50%{opacity:.5}}
+.curtain{transform-box:fill-box;animation:sway 4s ease-in-out infinite}
+.curtain.left{transform-origin:0 0}.curtain.right{transform-origin:100% 0;animation-delay:2s}
+@keyframes sway{0%,100%{transform:skewX(0)}50%{transform:skewX(1.6deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.note{opacity:1}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1745"/><stop offset="1" stop-color="#4a2a6e"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0602f"/><stop offset="1" stop-color="#6e3b18"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity=".15"/></linearGradient>
+</defs>
+<rect width="320" height="200" fill="url(#bg)"/>
+<g fill="#ffd86b" opacity=".7"><circle cx="60" cy="30" r="1.4"/><circle cx="250" cy="22" r="1.2"/><circle cx="210" cy="48" r="1"/><circle cx="110" cy="18" r="1"/></g>
+<polygon class="spot" points="150,0 170,0 238,168 82,168" fill="url(#beam)"/>
+<rect y="160" width="320" height="40" fill="url(#floor)"/>
+<rect y="158" width="320" height="5" fill="#c98a4b"/>
+<ellipse cx="160" cy="166" rx="74" ry="7" fill="#fff3b0" opacity=".35"/>
+<!-- girl in festival dress -->
+<g transform="translate(132 162)"><g class="bob">
+ <line x1="-5" y1="-20" x2="-6" y2="0" stroke="#3a2a1e" stroke-width="5" stroke-linecap="round"/>
+ <line x1="5" y1="-20" x2="6" y2="0" stroke="#3a2a1e" stroke-width="5" stroke-linecap="round"/>
+ <path class="skirt" d="M-11 -34 L-21 -12 Q0 -6 21 -12 L11 -34 Z" fill="#ff6f91"/>
+ <path d="M-19 -15 Q0 -9 19 -15" stroke="#ffd34d" stroke-width="3" fill="none"/>
+ <rect x="-10" y="-52" width="20" height="20" rx="7" fill="#ffb02e"/>
+ <path class="arm l" d="M-9 -48 L-24 -64" stroke="#e0a77c" stroke-width="5" stroke-linecap="round"/>
+ <path class="arm r d" d="M9 -48 L24 -64" stroke="#e0a77c" stroke-width="5" stroke-linecap="round"/>
+ <circle cy="-64" r="12" fill="#e7b088"/>
+ <path d="M-12 -66 Q-12 -79 0 -79 Q12 -79 12 -66 Q8 -73 0 -73 Q-8 -73 -12 -66 Z" fill="#2a1a12"/>
+ <circle cx="10" cy="-74" r="5" fill="#2a1a12"/><circle cx="-6" cy="-77" r="2.4" fill="#ff6f91"/>
+ <circle cx="-4" cy="-64" r="1.5" fill="#2a1a12"/><circle cx="4" cy="-64" r="1.5" fill="#2a1a12"/>
+ <path d="M-4 -59 Q0 -55 4 -59" stroke="#7a2e2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+ <circle cx="-7" cy="-60" r="2" fill="#ff8aa0" opacity=".55"/><circle cx="7" cy="-60" r="2" fill="#ff8aa0" opacity=".55"/>
+</g></g>
+<!-- boy in kurta -->
+<g transform="translate(190 162)"><g class="bob2">
+ <line x1="-5" y1="-22" x2="-6" y2="0" stroke="#f5f0e6" stroke-width="6" stroke-linecap="round"/>
+ <line x1="5" y1="-22" x2="6" y2="0" stroke="#f5f0e6" stroke-width="6" stroke-linecap="round"/>
+ <path d="M-11 -52 L-13 -18 L13 -18 L11 -52 Q0 -56 -11 -52 Z" fill="#2f7fd8"/>
+ <line x1="0" y1="-52" x2="0" y2="-36" stroke="#ffd34d" stroke-width="2"/>
+ <path class="arm l d" d="M-10 -48 L-25 -62" stroke="#c98d63" stroke-width="5" stroke-linecap="round"/>
+ <path class="arm r" d="M10 -48 L25 -62" stroke="#c98d63" stroke-width="5" stroke-linecap="round"/>
+ <circle cy="-64" r="12" fill="#cf9469"/>
+ <path d="M-12 -65 Q-11 -78 0 -78 Q12 -78 12 -65 Q6 -71 -2 -70 Q-8 -70 -12 -65 Z" fill="#1c120c"/>
+ <circle cx="-4" cy="-64" r="1.5" fill="#1c120c"/><circle cx="4" cy="-64" r="1.5" fill="#1c120c"/>
+ <path d="M-4.5 -59 Q0 -54 4.5 -59" stroke="#6b2a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+ <circle cx="-7" cy="-60" r="2" fill="#ff8aa0" opacity=".45"/><circle cx="7" cy="-60" r="2" fill="#ff8aa0" opacity=".45"/>
+</g></g>
+<!-- music notes -->
+<g fill="#ffd34d">
+ <g transform="translate(96 110)"><g class="note"><path d="M0 0 L0 -14 L9 -17 L9 -3" stroke="#ffd34d" stroke-width="2" fill="none"/><ellipse cx="-2" cy="0" rx="3.6" ry="2.8"/><ellipse cx="7" cy="-3" rx="3.6" ry="2.8"/></g></g>
+ <g transform="translate(220 104)"><g class="note n2"><path d="M0 0 L0 -14" stroke="#ffd34d" stroke-width="2"/><path d="M0 -14 Q6 -10 6 -5" stroke="#ffd34d" stroke-width="2" fill="none"/><ellipse cx="-2" cy="0" rx="3.6" ry="2.8"/></g></g>
+ <g transform="translate(160 84)"><g class="note n3"><path d="M0 0 L0 -14" stroke="#ff9ec0" stroke-width="2"/><ellipse cx="-2" cy="0" rx="3.6" ry="2.8" fill="#ff9ec0"/></g></g>
+</g>
+<!-- curtains -->
+<g class="curtain left"><path d="M0 0 H70 Q58 60 64 120 Q54 150 40 168 H0 Z" fill="#c62f45"/><path d="M18 0 Q12 80 20 168 M40 0 Q34 80 30 168" stroke="#9e1f35" stroke-width="4" fill="none" opacity=".6"/></g>
+<g class="curtain right"><path d="M320 0 H250 Q262 60 256 120 Q266 150 280 168 H320 Z" fill="#c62f45"/><path d="M302 0 Q308 80 300 168 M280 0 Q286 80 290 168" stroke="#9e1f35" stroke-width="4" fill="none" opacity=".6"/></g>
+<path d="M0 0 H320 V14 Q300 26 280 14 Q260 26 240 14 Q220 26 200 14 Q180 26 160 14 Q140 26 120 14 Q100 26 80 14 Q60 26 40 14 Q20 26 0 14 Z" fill="#a3203a"/>
+<path d="M0 12 Q20 24 40 12 Q60 24 80 12 Q100 24 120 12 Q140 24 160 12 Q180 24 200 12 Q220 24 240 12 Q260 24 280 12 Q300 24 320 12" stroke="#ffd34d" stroke-width="2" fill="none"/>
+</svg>
