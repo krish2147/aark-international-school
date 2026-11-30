@@ -34,7 +34,7 @@
   let changes = 0;
 
   // ---------- which elements can be edited ----------
-  const skip = el => E.isCopy(el) || !!el.closest('.aark-ed-ui,[class^="ac-"],[class*=" ac-"],.lb,.to-top,[data-admin-photo],button,select,textarea,option,script,style,noscript,svg,video');
+  const skip = el => E.isCopy(el) || !!el.closest('.aark-ed-ui,[class^="ac-"],[class*=" ac-"],.lb,.to-top,[data-admin-photo],.nb-notes,.nb-plaque,button,select,textarea,option,script,style,noscript,svg,video');
   const isLeafText = el => (el.textContent || '').trim() && [...el.querySelectorAll('*')].every(d => E.INLINE.includes(d.tagName));
   function mark(){
     for (const r of Object.values(E.roots())) {

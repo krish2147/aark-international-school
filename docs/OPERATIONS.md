@@ -143,11 +143,11 @@ newest popup marked "Show" is used. **Preview** opens the home page with that po
 (`index.html?popup=<id>`), even if it is not live yet. Updates reach parents only on the website
 (popups, Admissions schemes, Gallery); the school does not collect numbers for broadcasts.
 
-## 11. Notification bell
+## 11. Notice board
 
-The bell at the top of every page lists, newest first: items from **Admin → Notifications**
-(type, title, short message, optional link, "Show under the bell now"), live **Schemes**, **new
-Gallery photos** (grouped by event, last 45 days), **upcoming calendar events** (next 60 days,
-from the 2026–27 calendar in `script.js`), and the standing "Admissions open for 2027–28" and
-"fee structure published" notices. Each visitor sees a red count of items their browser has not
-seen; opening the bell clears it. Links may be a site page (with `?event=` or `#section`) or https.
+A cork notice board with pinned paper notes on the Home page (newest 6, with "See all notices")
+and on Calendar & Circulars (everything). It shows: items from **Admin → Notice Board** (type,
+title, short message, optional link, "Show on the notice board now"), live **Schemes**, **new
+Gallery photos** by event (last 60 days, with a photo), **upcoming calendar events** (from the
+2026–27 calendar in `assets/js/notice-board.js`), and the standing "Admissions open for 2027–28"
+and fee-structure notices. Links may be a site page (with `?event=` or `#section`) or https.
