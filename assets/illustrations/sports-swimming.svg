@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A student swimming fast in a racing lane">
+<style>
+.rope{animation:rope 1.2s linear infinite}
+@keyframes rope{to{transform:translateX(-24px)}}
+.wave{animation:wave 2s linear infinite}
+@keyframes wave{to{transform:translateX(-40px)}}
+.swimmer{animation:glide 1.2s ease-in-out infinite}
+@keyframes glide{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-2px)}}
+.stroke{transform-box:view-box;transform-origin:166px 108px;animation:crawl 1.2s linear infinite}
+@keyframes crawl{to{transform:rotate(-360deg)}}
+.kick{transform-box:fill-box;transform-origin:100% 50%;animation:kick .3s ease-in-out infinite alternate}
+.kick.b{animation-delay:-.3s}
+@keyframes kick{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.drop{animation:splash 1.2s ease-out infinite;opacity:0}
+.drop.d2{animation-delay:.2s}.drop.d3{animation-delay:.4s}.drop.d4{animation-delay:.6s}
+@keyframes splash{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(-26px,-22px);opacity:0}}
+.bubble{animation:bubble 2.4s ease-in infinite;opacity:0}
+.bubble.b2{animation-delay:.8s}.bubble.b3{animation-delay:1.6s}
+@keyframes bubble{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}100%{transform:translate(-30px,-14px);opacity:0}}
+.flag{transform-box:fill-box;transform-origin:50% 0;animation:flap 1s ease-in-out infinite}
+.flag:nth-child(even){animation-delay:-.5s}
+@keyframes flap{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.drop,.bubble{opacity:.8}}
+</style>
+<defs>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fc4f0"/><stop offset="1" stop-color="#1580c9"/></linearGradient>
+<pattern id="tiles" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".12"/></pattern>
+</defs>
+<rect width="320" height="200" fill="url(#water)"/>
+<rect width="320" height="200" fill="url(#tiles)"/>
+<!-- backstroke flags -->
+<line x1="0" y1="10" x2="320" y2="10" stroke="#fff" stroke-width="1.5"/>
+<g>
+ <polygon class="flag" points="14,10 30,10 22,24" fill="#ff5a5f"/><polygon class="flag" points="46,10 62,10 54,24" fill="#fff"/>
+ <polygon class="flag" points="78,10 94,10 86,24" fill="#2f7fd8"/><polygon class="flag" points="110,10 126,10 118,24" fill="#ff5a5f"/>
+ <polygon class="flag" points="142,10 158,10 150,24" fill="#fff"/><polygon class="flag" points="174,10 190,10 182,24" fill="#2f7fd8"/>
+ <polygon class="flag" points="206,10 222,10 214,24" fill="#ff5a5f"/><polygon class="flag" points="238,10 254,10 246,24" fill="#fff"/>
+ <polygon class="flag" points="270,10 286,10 278,24" fill="#2f7fd8"/><polygon class="flag" points="302,10 318,10 310,24" fill="#ff5a5f"/>
+</g>
+<!-- lane ropes -->
+<g class="rope"><g fill="#ff5a5f"><circle cx="0" cy="60" r="4"/><circle cx="24" cy="60" r="4"/><circle cx="48" cy="60" r="4"/><circle cx="72" cy="60" r="4"/><circle cx="96" cy="60" r="4"/><circle cx="120" cy="60" r="4"/><circle cx="144" cy="60" r="4"/><circle cx="168" cy="60" r="4"/><circle cx="192" cy="60" r="4"/><circle cx="216" cy="60" r="4"/><circle cx="240" cy="60" r="4"/><circle cx="264" cy="60" r="4"/><circle cx="288" cy="60" r="4"/><circle cx="312" cy="60" r="4"/><circle cx="336" cy="60" r="4"/></g>
+<g fill="#fff"><circle cx="12" cy="60" r="4"/><circle cx="36" cy="60" r="4"/><circle cx="60" cy="60" r="4"/><circle cx="84" cy="60" r="4"/><circle cx="108" cy="60" r="4"/><circle cx="132" cy="60" r="4"/><circle cx="156" cy="60" r="4"/><circle cx="180" cy="60" r="4"/><circle cx="204" cy="60" r="4"/><circle cx="228" cy="60" r="4"/><circle cx="252" cy="60" r="4"/><circle cx="276" cy="60" r="4"/><circle cx="300" cy="60" r="4"/><circle cx="324" cy="60" r="4"/></g></g>
+<g class="rope"><g fill="#ffd23f"><circle cx="0" cy="164" r="4"/><circle cx="24" cy="164" r="4"/><circle cx="48" cy="164" r="4"/><circle cx="72" cy="164" r="4"/><circle cx="96" cy="164" r="4"/><circle cx="120" cy="164" r="4"/><circle cx="144" cy="164" r="4"/><circle cx="168" cy="164" r="4"/><circle cx="192" cy="164" r="4"/><circle cx="216" cy="164" r="4"/><circle cx="240" cy="164" r="4"/><circle cx="264" cy="164" r="4"/><circle cx="288" cy="164" r="4"/><circle cx="312" cy="164" r="4"/><circle cx="336" cy="164" r="4"/></g>
+<g fill="#2f7fd8"><circle cx="12" cy="164" r="4"/><circle cx="36" cy="164" r="4"/><circle cx="60" cy="164" r="4"/><circle cx="84" cy="164" r="4"/><circle cx="108" cy="164" r="4"/><circle cx="132" cy="164" r="4"/><circle cx="156" cy="164" r="4"/><circle cx="180" cy="164" r="4"/><circle cx="204" cy="164" r="4"/><circle cx="228" cy="164" r="4"/><circle cx="252" cy="164" r="4"/><circle cx="276" cy="164" r="4"/><circle cx="300" cy="164" r="4"/><circle cx="324" cy="164" r="4"/></g></g>
+<!-- lane line on the floor -->
+<rect x="0" y="110" width="320" height="5" fill="#0d4f86" opacity=".35"/>
+<!-- ripples -->
+<g class="wave" stroke="#fff" stroke-width="2" fill="none" opacity=".45"><path d="M0 86 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M0 140 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g>
+<!-- swimmer -->
+<g class="swimmer">
+ <path class="kick" d="M96 108 L126 110" stroke="#c98d63" stroke-width="7" stroke-linecap="round"/>
+ <path class="kick b" d="M96 116 L126 114" stroke="#c98d63" stroke-width="7" stroke-linecap="round"/>
+ <path d="M122 104 Q146 98 170 104 Q174 112 170 118 Q146 122 122 118 Z" fill="#0f2a5c"/>
+ <path d="M122 111 h46" stroke="#38b6e8" stroke-width="3"/>
+ <!-- crawl arm circling around the shoulder -->
+ <g class="stroke"><path d="M166 108 L166 82" stroke="#c98d63" stroke-width="6" stroke-linecap="round"/></g>
+ <path d="M164 114 L196 118" stroke="#c98d63" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="184" cy="108" r="11" fill="#cf9469"/>
+ <path d="M173 106 Q174 94 186 95 Q196 97 195 107 Z" fill="#ff5a5f"/>
+ <rect x="184" y="104" width="10" height="5" rx="2.5" fill="#1a1a2e"/><rect x="185.5" y="105" width="7" height="3" rx="1.5" fill="#7fe0ff"/>
+ <path d="M188 113 Q191 115 194 112" stroke="#6b2a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</g>
+<!-- water around the swimmer -->
+<path d="M110 112 Q150 126 206 114 Q180 130 120 126 Z" fill="#1580c9" opacity=".55"/>
+<g fill="#fff">
+ <circle class="drop" cx="200" cy="104" r="2.6"/><circle class="drop d2" cx="204" cy="110" r="2"/>
+ <circle class="drop d3" cx="198" cy="98" r="2.2"/><circle class="drop d4" cx="206" cy="102" r="1.8"/>
+ <circle class="bubble" cx="104" cy="112" r="3" fill="none" stroke="#fff"/><circle class="bubble b2" cx="100" cy="118" r="2.4" fill="none" stroke="#fff"/><circle class="bubble b3" cx="108" cy="106" r="2" fill="none" stroke="#fff"/>
+</g>
+<!-- speed streaks -->
+<g stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"><line x1="60" y1="100" x2="84" y2="100"/><line x1="50" y1="112" x2="82" y2="112"/><line x1="62" y1="124" x2="84" y2="124"/></g>
+</svg>

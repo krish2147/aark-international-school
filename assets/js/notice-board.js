@@ -24,11 +24,12 @@
     { id: 'adm', kind: 'admission', title: 'Admissions open for 2027–28', message: 'Apply online for Nursery to Grade 8. Grades 9–12: please apply at the school.', link: 'admissions.html', date: '2026-11-29', cta: 'Apply now' },
     { id: 'fees', kind: 'notice', title: '2027–28 fee structure', message: 'The full fee structure is published. Download the PDF from the Admissions page.', link: 'admissions.html#fees', date: '2026-11-30', cta: 'See fees' },
   ];
-  const P = 'assets/photos/';
-  [['2026-12-24', 'Annual Function', 'Pre-Primary through Grade 11', P + 'home/13-festival-celebration-640.webp'],
-   ['2027-01-29', 'Annual Sports Day', 'Pre-Primary', P + 'home/03-climbing-wall-640.webp'],
-   ['2027-01-30', 'Annual Sports Day', 'Grades 1–12', P + 'drone/race-start-aerial-640.webp'],
-   ['2027-03-20', 'Annual Result Day', 'All grades', P + 'home/19-debate-team-teachers-640.webp']]
+  // Animated illustrations (assets/illustrations) for each calendar event.
+  const I = 'assets/illustrations/';
+  [['2026-12-24', 'Annual Function', 'Pre-Primary through Grade 11', I + 'annual-function.svg'],
+   ['2027-01-29', 'Annual Sports Day', 'Pre-Primary', I + 'sports-pre-primary.svg'],
+   ['2027-01-30', 'Annual Sports Day', 'Grades 1–12', I + 'sports-swimming.svg'],
+   ['2027-03-20', 'Annual Result Day', 'All grades', I + 'result-day.svg']]
     .forEach(([d, t, who, photo]) => { if (day(d).getTime() + DAY / 2 >= now) base.push({ id: 'cal-' + d, kind: 'calendar', title: t, message: who, link: 'circulars.html', date: d, when: d, cta: 'See calendar', photo }); });
 
   // Paper styles and pin colours rotate so the board looks hand-pinned.
