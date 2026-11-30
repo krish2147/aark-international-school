@@ -116,3 +116,6 @@
 }
 @media (prefers-reduced-motion:reduce){.ac-root *,.ac-root *::before,.ac-root *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.ac-root{display:none}}
+
+/* keep the assistant out of the way while the phone menu is open */
+body:has(#mobile-menu:not([hidden])) .ac-nudge,body:has(#mobile-menu:not([hidden])) .ac-launch,body:has(#mobile-menu:not([hidden])) .to-top{display:none!important}

@@ -16,21 +16,21 @@ window.SAHAY_ANSWERS = {
   phone: '+91 99091 15550',
   topics: {
     fees: {
-      chip: 'Fees 2026–27',
+      chip: 'Fees 2027–28',
       strong: ['fee*', 'tuition', 'फीस', 'फ़ीस', 'शुल्क', 'ફી', 'ફીસ'],
       words: ['cost*', 'charge*', 'price', 'kitni', 'kharch*', 'paisa', 'खर्च', 'ખર્ચ', 'કેટલી', 'कितनी'],
-      en: 'Annual fees for 2026–27, fixed by the Fee Regulation Committee (Vadodara):\n- Nursery, Junior KG, Senior KG: ₹45,000\n- Grades I–VIII: ₹50,000 per grade\n- Grades IX–XII: please contact the school\n\nThe admission fee equals one month\'s tuition fee where applicable, and the application fee is ₹1,000 (non-refundable). An ECS (NACH) mandate (automatic bank debit) for fee payment is mandatory at admission. Please confirm the payment schedule with the admissions office before paying. Details: /admissions.html',
-      hi: '2026–27 की वार्षिक फीस (फी रेगुलेशन कमेटी, वडोदरा द्वारा तय):\n- नर्सरी, जूनियर KG, सीनियर KG: ₹45,000\n- कक्षा 1 से 8: ₹50,000 प्रति कक्षा\n- कक्षा 9 से 12: कृपया स्कूल से संपर्क करें\n\nजहाँ लागू हो, प्रवेश शुल्क एक महीने की ट्यूशन फीस के बराबर है। आवेदन शुल्क ₹1,000 है (वापस नहीं होता)। फीस भुगतान के लिए ECS (NACH) मैंडेट (बैंक से ऑटो-डेबिट) प्रवेश के समय अनिवार्य है। भुगतान से पहले कृपया एडमिशन ऑफिस से भुगतान का शेड्यूल पक्का कर लें। विवरण: /admissions.html',
-      gu: '2026–27 ની વાર્ષિક ફી (ફી રેગ્યુલેશન કમિટી, વડોદરા દ્વારા નક્કી):\n- નર્સરી, જુનિયર KG, સિનિયર KG: ₹45,000\n- ધોરણ 1 થી 8: ₹50,000 દરેક ધોરણ માટે\n- ધોરણ 9 થી 12: કૃપા કરીને શાળાનો સંપર્ક કરો\n\nજ્યાં લાગુ પડે ત્યાં પ્રવેશ ફી એક મહિનાની ટ્યુશન ફી જેટલી છે. અરજી ફી ₹1,000 છે (પરત મળતી નથી). ફી ચુકવણી માટે ECS (NACH) મેન્ડેટ (બેંકમાંથી ઓટો-ડેબિટ) પ્રવેશ સમયે ફરજિયાત છે. ચુકવણી પહેલાં કૃપા કરીને એડમિશન ઓફિસ પાસેથી ચુકવણીનું સમયપત્રક નક્કી કરી લો. વિગતો: /admissions.html',
+      en: 'Annual fees for 2027–28 (new student / existing student):\n- Play Group: ₹66,840\n- Nursery, Junior KG, Senior KG: ₹95,008 / ₹90,584\n- Grade 1: ₹1,08,900\n- Grades 2–5: ₹1,08,900 / ₹1,03,984\n- Grades 6–8: ₹1,26,916 / ₹1,22,000\n- Grades 9–10: ₹1,37,916 / ₹1,33,000\n- Grades 11–12 Science: ₹1,99,916 / ₹1,95,000\n- Grade 11 Humanities: ₹1,49,916 / ₹1,45,000\n\nFees include meals, the adventure zone and sports during school hours; transport, uniform, swimming costume, karate uniform and skates are extra. The new-student total includes the admission fee (one month\'s tuition). Online admission form fee: ₹1,000. An ECS (NACH) mandate (automatic bank debit) is mandatory. Fees are subject to the FRC, Vadodara. Details: /admissions.html#fees',
+      hi: '2027–28 की वार्षिक फीस (नया विद्यार्थी / पुराना विद्यार्थी):\n- प्ले ग्रुप: ₹66,840\n- नर्सरी, जूनियर KG, सीनियर KG: ₹95,008 / ₹90,584\n- कक्षा 1: ₹1,08,900\n- कक्षा 2 से 5: ₹1,08,900 / ₹1,03,984\n- कक्षा 6 से 8: ₹1,26,916 / ₹1,22,000\n- कक्षा 9 और 10: ₹1,37,916 / ₹1,33,000\n- कक्षा 11–12 विज्ञान: ₹1,99,916 / ₹1,95,000\n- कक्षा 11 मानविकी (Humanities): ₹1,49,916 / ₹1,45,000\n\nफीस में भोजन, एडवेंचर ज़ोन और स्कूल समय के सभी खेल शामिल हैं; ट्रांसपोर्ट, यूनिफॉर्म, स्विमिंग कॉस्ट्यूम, कराटे यूनिफॉर्म और स्केट्स अलग से हैं। नए विद्यार्थी की कुल फीस में प्रवेश शुल्क (एक महीने की ट्यूशन फीस) शामिल है। ऑनलाइन एडमिशन फॉर्म शुल्क: ₹1,000। ECS (NACH) मैंडेट (बैंक से ऑटो-डेबिट) अनिवार्य है। फीस FRC, वडोदरा के नियमों के अधीन है। विवरण: /admissions.html#fees',
+      gu: '2027–28ની વાર્ષિક ફી (નવો વિદ્યાર્થી / જૂનો વિદ્યાર્થી):\n- પ્લે ગ્રુપ: ₹66,840\n- નર્સરી, જુનિયર KG, સિનિયર KG: ₹95,008 / ₹90,584\n- ધોરણ 1: ₹1,08,900\n- ધોરણ 2 થી 5: ₹1,08,900 / ₹1,03,984\n- ધોરણ 6 થી 8: ₹1,26,916 / ₹1,22,000\n- ધોરણ 9 અને 10: ₹1,37,916 / ₹1,33,000\n- ધોરણ 11–12 વિજ્ઞાન: ₹1,99,916 / ₹1,95,000\n- ધોરણ 11 હ્યુમેનિટીઝ: ₹1,49,916 / ₹1,45,000\n\nફીમાં ભોજન, એડવેન્ચર ઝોન અને શાળા સમય દરમિયાનની બધી રમતો સામેલ છે; ટ્રાન્સપોર્ટ, યુનિફોર્મ, સ્વિમિંગ કોસ્ચ્યુમ, કરાટે યુનિફોર્મ અને સ્કેટ્સ અલગથી છે. નવા વિદ્યાર્થીની કુલ ફીમાં પ્રવેશ ફી (એક મહિનાની ટ્યુશન ફી) સામેલ છે. ઓનલાઇન એડમિશન ફોર્મ ફી: ₹1,000. ECS (NACH) મેન્ડેટ (બેંકમાંથી ઓટો-ડેબિટ) ફરજિયાત છે. ફી FRC, વડોદરાના નિયમોને આધીન છે. વિગતો: /admissions.html#fees',
       next: ['apply', 'age', 'visit']
     },
     age: {
       chip: 'Age criteria',
       strong: ['age', 'eligib*', 'umar', 'umr', 'उम्र', 'आयु', 'ઉંમર', 'વય'],
       words: ['criteria', 'how old', 'years old', 'yogyata', 'योग्यता', 'પાત્રતા'],
-      en: 'Age criteria for 2026–27 (age as on 31 May 2026):\n- Nursery: 3+\n- Junior KG: 4+\n- Senior KG: 5+\n- Grade 1: 6+\n\nFor other grades, the admissions team confirms eligibility individually. Call +91 99091 15550.',
-      hi: '2026–27 के लिए उम्र (31 मई 2026 को):\n- नर्सरी: 3+ वर्ष\n- जूनियर KG: 4+ वर्ष\n- सीनियर KG: 5+ वर्ष\n- कक्षा 1: 6+ वर्ष\n\nबाकी कक्षाओं के लिए एडमिशन टीम हर बच्चे की योग्यता अलग से बताती है। कॉल करें: +91 99091 15550',
-      gu: '2026–27 માટે ઉંમર (31 મે 2026ના રોજ):\n- નર્સરી: 3+ વર્ષ\n- જુનિયર KG: 4+ વર્ષ\n- સિનિયર KG: 5+ વર્ષ\n- ધોરણ 1: 6+ વર્ષ\n\nબાકીના ધોરણો માટે એડમિશન ટીમ દરેક બાળકની પાત્રતા અલગથી જણાવે છે. ફોન કરો: +91 99091 15550',
+      en: 'Age criteria for 2027–28 (age as on 31 May 2027):\n- Nursery: 3+\n- Junior KG: 4+\n- Senior KG: 5+\n- Grade 1: 6+\n\nFor other grades, the admissions team confirms eligibility individually. Call +91 99091 15550.',
+      hi: '2027–28 के लिए उम्र (31 मई 2027 को):\n- नर्सरी: 3+ वर्ष\n- जूनियर KG: 4+ वर्ष\n- सीनियर KG: 5+ वर्ष\n- कक्षा 1: 6+ वर्ष\n\nबाकी कक्षाओं के लिए एडमिशन टीम हर बच्चे की योग्यता अलग से बताती है। कॉल करें: +91 99091 15550',
+      gu: '2027–28 માટે ઉંમર (31 મે 2027ના રોજ):\n- નર્સરી: 3+ વર્ષ\n- જુનિયર KG: 4+ વર્ષ\n- સિનિયર KG: 5+ વર્ષ\n- ધોરણ 1: 6+ વર્ષ\n\nબાકીના ધોરણો માટે એડમિશન ટીમ દરેક બાળકની પાત્રતા અલગથી જણાવે છે. ફોન કરો: +91 99091 15550',
       next: ['apply', 'fees', 'documents']
     },
     apply: {
@@ -109,9 +109,9 @@ window.SAHAY_ANSWERS = {
       chip: 'Classes & seats',
       strong: ['seat*', 'admission open', 'admissions open', 'which class', 'classes', 'grades', 'सीट', 'સીટ'],
       words: ['open', 'session', 'available', 'nursery', 'standard*', 'कक्षा', 'ધોરણ', 'नर्सरी', 'નર્સરી'],
-      en: 'AARK has classes across K–12 (CBSE Senior Secondary). Admissions for 2026–27 are open for all grades, subject to seat availability. Apply online for Nursery to Grade 8: https://aarkintschool-forms.zeroq.net\nFor Grades 9–12, please apply at the school. For current seat availability, call +91 99091 15550.',
-      hi: 'AARK में K–12 तक पढ़ाई होती है (CBSE सीनियर सेकेंडरी)। 2026–27 के लिए सभी कक्षाओं में प्रवेश खुले हैं, सीटें उपलब्ध होने पर। नर्सरी से कक्षा 8 के लिए ऑनलाइन आवेदन: https://aarkintschool-forms.zeroq.net\nकक्षा 9 से 12 के लिए स्कूल में आवेदन करें। सीटों की जानकारी के लिए कॉल करें: +91 99091 15550',
-      gu: 'AARKમાં K–12 સુધીના વર્ગો છે (CBSE સિનિયર સેકન્ડરી). 2026–27 માટે બધા ધોરણોમાં પ્રવેશ ચાલુ છે, સીટ ઉપલબ્ધ હોય તો. નર્સરીથી ધોરણ 8 માટે ઓનલાઇન અરજી: https://aarkintschool-forms.zeroq.net\nધોરણ 9 થી 12 માટે શાળામાં અરજી કરો. સીટની માહિતી માટે ફોન કરો: +91 99091 15550',
+      en: 'AARK has classes across K–12 (CBSE Senior Secondary). Admissions for 2027–28 are open for all grades, subject to seat availability. Apply online for Nursery to Grade 8: https://aarkintschool-forms.zeroq.net\nFor Grades 9–12, please apply at the school. For current seat availability, call +91 99091 15550.',
+      hi: 'AARK में K–12 तक पढ़ाई होती है (CBSE सीनियर सेकेंडरी)। 2027–28 के लिए सभी कक्षाओं में प्रवेश खुले हैं, सीटें उपलब्ध होने पर। नर्सरी से कक्षा 8 के लिए ऑनलाइन आवेदन: https://aarkintschool-forms.zeroq.net\nकक्षा 9 से 12 के लिए स्कूल में आवेदन करें। सीटों की जानकारी के लिए कॉल करें: +91 99091 15550',
+      gu: 'AARKમાં K–12 સુધીના વર્ગો છે (CBSE સિનિયર સેકન્ડરી). 2027–28 માટે બધા ધોરણોમાં પ્રવેશ ચાલુ છે, સીટ ઉપલબ્ધ હોય તો. નર્સરીથી ધોરણ 8 માટે ઓનલાઇન અરજી: https://aarkintschool-forms.zeroq.net\nધોરણ 9 થી 12 માટે શાળામાં અરજી કરો. સીટની માહિતી માટે ફોન કરો: +91 99091 15550',
       next: ['apply', 'age', 'fees']
     },
     timings: {

@@ -4,7 +4,7 @@
 // from the admin) and on the homepage's moving Life at AARK rows.
 (function(){
   const GROUPS = [
-    { root: '.gallery-grid', item: 'figure' },
+    { root: '.gallery-grid', item: 'figure:not([hidden])' },
     { root: '.v2-life-marquee', item: '.lm-item:not([aria-hidden="true"])', copy: '.lm-item[aria-hidden="true"]' }
   ];
 

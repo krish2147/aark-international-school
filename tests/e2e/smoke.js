@@ -163,7 +163,7 @@ function serve() {
     for (let i = 0; i < 2; i++) {
       await form.locator('[name=name]').fill('Smoke Test');
       await form.locator('[name=phone]').fill('9000000000');
-      await form.locator('[name=grade]').fill('Grade 4');
+      await form.locator('[name=grade]').selectOption('Grades 2–5');
       await form.locator('button[type=submit]').click();
       await p.waitForFunction(() => document.querySelector('form[data-school-form="admission"] .form-status')?.classList.contains('is-success'));
     }

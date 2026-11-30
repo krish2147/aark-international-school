@@ -69,7 +69,7 @@
       hasPhoto: false,
       fields: [
         { key: 'className', label: 'Class / Grade', type: 'text', required: true, placeholder: 'e.g. Nursery' },
-        { key: 'amount', label: 'Fee amount', type: 'text', required: true, placeholder: 'e.g. ₹45,000' },
+        { key: 'amount', label: 'Fee amount', type: 'text', required: true, placeholder: 'e.g. ₹95,008' },
       ],
       title: i => i.className,
       subtitle: i => i.amount,

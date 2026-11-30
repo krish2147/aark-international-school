@@ -276,3 +276,14 @@ img[src*="18-cultural-dress"]{object-position:center 18% !important}
 .aark-popup-later{background:none;border:0;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .aark-popup-later:focus-visible{outline:3px solid var(--v2-color-signal,#fac803);outline-offset:2px;border-radius:8px}
 .aark-popup-card.is-instagram .aark-popup-close{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+
+/* Gallery: event buttons */
+.gallery-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.gallery-filter button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--v2-color-text,#1d1a28);font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.gallery-filter button span{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--v2-color-ground-alt,#f6f0e8);font-size:12px;color:var(--muted)}
+.gallery-filter button:hover{border-color:var(--v2-color-accent,#d9653a)}
+.gallery-filter button[aria-pressed="true"]{background:var(--v2-color-primary,#4f256d);border-color:var(--v2-color-primary,#4f256d);color:#fff}
+.gallery-filter button[aria-pressed="true"] span{background:rgba(255,255,255,.2);color:#fff}
+.gallery-filter button:focus-visible{outline:3px solid var(--v2-color-signal,#fac803);outline-offset:2px}
+.gallery-grid figure[hidden]{display:none}
+@media(max-width:640px){.gallery-filter{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}.gallery-filter::-webkit-scrollbar{display:none}.gallery-filter button{flex:0 0 auto}}
