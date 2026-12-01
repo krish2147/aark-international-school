@@ -126,7 +126,8 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   const VISIT_KEY='aark_visit_popup';
   const store=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v)}catch{return null}};
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
-  const INSTAGRAM={kind:'instagram',title:'Follow us on Instagram',message:'For more updates: events, photos, admission news and everyday moments at AARK.',buttonText:'Follow @aarkinternational',link:IG};
+  const YT='https://www.youtube.com/@Aarkinternational';
+  const INSTAGRAM={kind:'instagram',title:'Follow us on Instagram and YouTube',message:'For more updates: events, photos, videos, admission news and everyday moments at AARK.',buttonText:'Follow @aarkinternational',link:IG,secondText:'Subscribe on YouTube',secondLink:YT};
   // The admissions poster (assets/posters). To stop showing it, set POSTER to null.
   const POSTER={kind:'poster',title:'Admissions open for 2027–28',
     image:'/assets/posters/admissions-2027-28-720.webp',
@@ -159,6 +160,13 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
     const d=document.createElementNS(ns,'circle');d.setAttribute('cx','17.4');d.setAttribute('cy','6.6');d.setAttribute('r','1.1');d.setAttribute('fill','currentColor');d.setAttribute('stroke','none');
     svg.append(r,c,d);return svg;
   }
+  function ytIcon(size){
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width',size);svg.setAttribute('height',size);svg.setAttribute('aria-hidden','true');
+    const r=document.createElementNS(ns,'rect');r.setAttribute('x','2');r.setAttribute('y','5');r.setAttribute('width','20');r.setAttribute('height','14');r.setAttribute('rx','4.5');r.setAttribute('fill','currentColor');
+    const t=document.createElementNS(ns,'path');t.setAttribute('d','M10 9.2v5.6l4.8-2.8z');t.setAttribute('class','yt-play');
+    svg.append(r,t);return svg;
+  }
 
   // onDismiss runs when the visitor closes the popup without using its links.
   function show(item,onDismiss){
@@ -187,8 +195,11 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
     }
     if(ig){
       const head=el('div','aark-popup-ig-head');
+      const icons=el('span','aark-popup-ig-icons');
       const badge=el('span','aark-popup-ig-icon');badge.appendChild(igIcon(34));
-      head.append(badge,el('span','aark-popup-ig-handle','@aarkinternational'));
+      const yt=el('span','aark-popup-ig-icon is-yt');yt.appendChild(ytIcon(38));
+      icons.append(badge,yt);
+      head.append(icons,el('span','aark-popup-ig-handle','@aarkinternational'));
       card.appendChild(head);
     }else if(item.photoUrl){const img=el('img','aark-popup-photo');img.src=item.photoUrl;img.alt='';card.appendChild(img)}
     const body=el('div','aark-popup-body');
@@ -198,6 +209,7 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
     if(item.link){
       const row=el('div','aark-popup-actions');
       row.appendChild(link('button button-primary'+(ig?' aark-popup-ig-btn':''),item.buttonText||'Learn more',item.link));
+      if(ig&&item.secondLink){const yt=link('button aark-popup-yt-btn','',item.secondLink);yt.append(ytIcon(22),document.createTextNode(item.secondText));row.appendChild(yt)}
       if(ig){const later=el('button','aark-popup-later','Maybe later');later.type='button';later.addEventListener('click',()=>close());row.appendChild(later)}
       body.appendChild(row);
     }
