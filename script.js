@@ -131,7 +131,7 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   const POSTER={kind:'poster',title:'Admissions open for 2027–28',
     image:'/assets/posters/admissions-2027-28-720.webp',
     srcset:'/assets/posters/admissions-2027-28-720.webp 720w, /assets/posters/admissions-2027-28-1080.webp 1080w',
-    alt:'Admissions open for 2027–28 at AARK International School. Every child arrives with a story: we teach the child in front of us, not the average one. Students on podiums showing karate, skating, basketball and swimming, and a young child with a globe. Swimming, skating, basketball and karate. CBSE, Play Group to Grade 12, Sevasi, Vadodara. Call +91 99091 15550.',
+    alt:'Admissions open for 2027–28 at AARK International School. Every child arrives with a story: we teach the child in front of us, not the average one. Students in AARK uniform on podiums showing karate, skating, basketball and swimming, and a young child with a globe. CBSE, Play Group to Grade 12, Sevasi, Vadodara. Call +91 99091 15550.',
     buttonText:'Apply now',link:'https://aarkintschool-forms.zeroq.net',
     secondText:'Book a visit',secondLink:'/index.html#visit'};
 
