@@ -132,15 +132,26 @@ function serve() {
     await ctx.close();
   }
 
-  // Popup: a first-time visit sees one popup (Instagram when no admin popup is live); it closes with Esc.
+  // Popups: a first-time visit sees the admissions poster (when no admin popup is live); closing
+  // it brings the Instagram popup; both close with Esc and nothing shows again that visit.
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const p = await ctx.newPage();
     await p.route('**/api/content/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"items":[]}' }));
     await p.goto(base + 'about.html');
-    await p.waitForSelector('.aark-popup-overlay.is-open', { timeout: 8000 }).catch(() => fail('no popup on a first visit'));
-    if (!/Instagram/.test(await p.textContent('.aark-popup-card h2').catch(() => ''))) fail('first-visit popup is not the Instagram one');
+    await p.waitForSelector('.aark-popup-card.is-poster', { timeout: 9000 }).catch(() => fail('no admissions poster on a first visit'));
+    const poster = await p.$eval('.aark-popup-card.is-poster', c => {
+      const img = c.querySelector('img'), r = c.getBoundingClientRect();
+      return { loaded: img.complete && img.naturalWidth > 0, apply: c.querySelector('.aark-popup-poster-apply')?.href, fits: r.top >= 0 && r.bottom <= innerHeight };
+    }).catch(() => ({}));
+    if (!poster.loaded) fail('admissions poster image did not load');
+    if (!/^https:\/\/aarkintschool-forms\.zeroq\.net/.test(poster.apply || '')) fail('poster "Apply now" does not go to the admission portal');
+    if (!poster.fits) fail('poster popup does not fit a phone screen');
     await p.keyboard.press('Escape');
+    if (await p.$('.aark-popup-card.is-poster')) fail('poster popup did not close with Esc');
+    await p.waitForSelector('.aark-popup-card.is-instagram', { timeout: 3000 }).catch(() => fail('Instagram popup did not follow the poster'));
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(1200);
     if (await p.$('.aark-popup-overlay')) fail('popup did not close with Esc');
     await p.goto(base + 'curriculum.html');
     await p.waitForTimeout(3200);
