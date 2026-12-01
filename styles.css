@@ -276,6 +276,19 @@ img[src*="18-cultural-dress"]{object-position:center 18% !important}
 .aark-popup-later{background:none;border:0;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .aark-popup-later:focus-visible{outline:3px solid var(--v2-color-signal,#fac803);outline-offset:2px;border-radius:8px}
 .aark-popup-card.is-instagram .aark-popup-close{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+/* Admissions poster popup: the poster image, then two buttons below it */
+.aark-popup-card.is-poster{width:min(440px,100%,calc((100vh - 140px) * .8));width:min(440px,100%,calc((100dvh - 140px) * .8));background:#fbf3ea;overflow:hidden}
+.aark-popup-card.is-poster .aark-popup-close{top:8px;right:8px;width:34px;height:34px;font-size:20px}
+.aark-popup-poster{display:block;line-height:0}
+.aark-popup-poster img{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.aark-popup-poster:focus-visible{outline:3px solid var(--v2-color-signal,#fac803);outline-offset:-3px}
+.aark-popup-poster-actions{display:flex;gap:10px;padding:14px 16px 16px;background:#fbf3ea}
+.aark-popup-poster-actions a{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 12px;border-radius:999px;font-size:15px;font-weight:700;line-height:1.15;text-align:center;text-decoration:none;transition:background .15s,border-color .15s}
+.aark-popup-poster-apply{background:#4f256d;color:#fff}
+.aark-popup-poster-apply:hover{background:#3a1a52}
+.aark-popup-poster-visit{border:2px solid #4f256d;color:#4f256d}
+.aark-popup-poster-visit:hover{background:rgba(79,37,109,.07)}
+.aark-popup-poster-actions a:focus-visible{outline:3px solid var(--v2-color-signal,#fac803);outline-offset:2px}
 
 /* Gallery: event filter dropdown */
 .gallery-filter{display:flex;align-items:center;gap:12px;margin:0 0 22px}

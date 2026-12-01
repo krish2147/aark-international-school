@@ -89,11 +89,11 @@ window.SAHAY_ANSWERS = {
     },
     activities: {
       chip: 'Sports & activities',
-      strong: ['sport*', 'swim*', 'karate', 'skating', 'activit*', 'robotic*', 'खेल', 'तैराकी', 'गतिविधि', 'રમત', 'સ્વિમિંગ', 'પ્રવૃત્તિ'],
+      strong: ['sport*', 'swim*', 'karate', 'skating', 'basketball', 'बास्केटबॉल', 'બાસ્કેટબોલ', 'activit*', 'robotic*', 'खेल', 'तैराकी', 'गतिविधि', 'રમત', 'સ્વિમિંગ', 'પ્રવૃત્તિ'],
       words: ['music', 'dance', 'art', 'arts', 'yoga', 'extra', 'games', 'संगीत', 'योग', 'સંગીત', 'યોગ'],
-      en: 'Beyond the classroom, students enjoy:\n- Swimming, karate and skating (at different age levels)\n- Visual and performing arts\n- AI & robotics\n- Farming and practical learning\n- Yoga and meditation\n- Cultural, library and science-lab activities\n\nMore: /student-life.html',
-      hi: 'कक्षा के अलावा बच्चे इनमें भाग लेते हैं:\n- तैराकी, कराटे और स्केटिंग (उम्र के अनुसार)\n- कला, संगीत और प्रदर्शन कला\n- AI और रोबोटिक्स\n- खेती और व्यावहारिक सीख\n- योग और ध्यान\n- सांस्कृतिक, लाइब्रेरी और साइंस-लैब गतिविधियाँ\n\nज़्यादा जानकारी: /student-life.html',
-      gu: 'વર્ગખંડ ઉપરાંત બાળકો આમાં ભાગ લે છે:\n- સ્વિમિંગ, કરાટે અને સ્કેટિંગ (ઉંમર પ્રમાણે)\n- કલા, સંગીત અને પર્ફોર્મિંગ આર્ટ્સ\n- AI અને રોબોટિક્સ\n- ખેતી અને વ્યવહારુ શિક્ષણ\n- યોગ અને ધ્યાન\n- સાંસ્કૃતિક, લાઇબ્રેરી અને સાયન્સ-લેબ પ્રવૃત્તિઓ\n\nવધુ માહિતી: /student-life.html',
+      en: 'Beyond the classroom, students enjoy:\n- Swimming, basketball, karate and skating (at different age levels)\n- Visual and performing arts\n- AI & robotics\n- Farming and practical learning\n- Yoga and meditation\n- Cultural, library and science-lab activities\n\nMore: /student-life.html',
+      hi: 'कक्षा के अलावा बच्चे इनमें भाग लेते हैं:\n- तैराकी, बास्केटबॉल, कराटे और स्केटिंग (उम्र के अनुसार)\n- कला, संगीत और प्रदर्शन कला\n- AI और रोबोटिक्स\n- खेती और व्यावहारिक सीख\n- योग और ध्यान\n- सांस्कृतिक, लाइब्रेरी और साइंस-लैब गतिविधियाँ\n\nज़्यादा जानकारी: /student-life.html',
+      gu: 'વર્ગખંડ ઉપરાંત બાળકો આમાં ભાગ લે છે:\n- સ્વિમિંગ, બાસ્કેટબોલ, કરાટે અને સ્કેટિંગ (ઉંમર પ્રમાણે)\n- કલા, સંગીત અને પર્ફોર્મિંગ આર્ટ્સ\n- AI અને રોબોટિક્સ\n- ખેતી અને વ્યવહારુ શિક્ષણ\n- યોગ અને ધ્યાન\n- સાંસ્કૃતિક, લાઇબ્રેરી અને સાયન્સ-લેબ પ્રવૃત્તિઓ\n\nવધુ માહિતી: /student-life.html',
       next: ['campus', 'curriculum']
     },
     campus: {

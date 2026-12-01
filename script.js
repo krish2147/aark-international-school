@@ -109,11 +109,14 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   bar.addEventListener('touchcancel',resume,{passive:true});
 })();
 
-/* Site popup, once per visit (browser tab), a moment after the first page opens;
-   never in the admin or in edit mode.
-   - If the admin's "Popups" tab has a live popup (admissions, scheme, event or
-     notice), the newest one is shown, with a "follow us on Instagram" line.
-   - Otherwise a "Follow us on Instagram" popup is shown.
+/* Site popups, once per visit (browser tab), a moment after the first page
+   opens; never in the admin or in edit mode.
+   1. If the admin's "Popups" tab has a live popup (admissions, scheme, event or
+      notice), the newest one is shown, with a "follow us on Instagram" line.
+      Otherwise the built-in admissions poster (POSTER below) is shown.
+   2. When the visitor closes that first popup (×, Esc, "Maybe later" or a click
+      outside it), the "Follow us on Instagram" popup follows. Clicking a
+      popup's own link (Apply now, Book a visit…) closes it with nothing after.
    Built with DOM APIs (textContent), since popup text is admin-entered. */
 (function(){
   const params=new URLSearchParams(location.search);
@@ -124,6 +127,13 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   const store=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v)}catch{return null}};
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
   const INSTAGRAM={kind:'instagram',title:'Follow us on Instagram',message:'For more updates: events, photos, admission news and everyday moments at AARK.',buttonText:'Follow @aarkinternational',link:IG};
+  // The admissions poster (assets/posters). To stop showing it, set POSTER to null.
+  const POSTER={kind:'poster',title:'Admissions open for 2027–28',
+    image:'/assets/posters/admissions-2027-28-720.webp',
+    srcset:'/assets/posters/admissions-2027-28-720.webp 720w, /assets/posters/admissions-2027-28-1080.webp 1080w',
+    alt:'Admissions open for 2027–28 at AARK International School. Every child arrives with a story: we teach the child in front of us, not the average one. Students in AARK uniform on podiums showing karate, skating, basketball and swimming, and a young child with a globe. CBSE, Play Group to Grade 12, Sevasi, Vadodara. Call +91 99091 15550.',
+    buttonText:'Apply now',link:'https://aarkintschool-forms.zeroq.net',
+    secondText:'Book a visit',secondLink:'/index.html#visit'};
 
   const preview=params.get('popup');
   if(!preview&&store(VISIT_KEY))return;
@@ -132,10 +142,12 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
     const items=data&&data.ok&&data.items||[];
     // ?popup=<id> (the admin's Preview link) shows that popup now, live or not;
     // ?popup=instagram shows the Instagram one.
-    if(preview){const it=preview==='instagram'?INSTAGRAM:items.find(i=>i.id===preview);if(it)show(it);return}
+    // ?popup=poster the admissions poster.
+    if(preview){const it=preview==='instagram'?INSTAGRAM:preview==='poster'?POSTER:items.find(i=>i.id===preview);if(it)show(it);return}
     const live=items.filter(i=>i.active);
-    const item=live[live.length-1]||INSTAGRAM;
-    setTimeout(()=>{if(!store(VISIT_KEY))show(item)},Math.max(0,2500-(Date.now()-start)));
+    const first=live[live.length-1]||POSTER;
+    const next=()=>{document.documentElement.classList.add('aark-popup-pending');setTimeout(()=>{document.documentElement.classList.remove('aark-popup-pending');show(INSTAGRAM)},700)};
+    setTimeout(()=>{if(!store(VISIT_KEY))first?show(first,next):show(INSTAGRAM)},Math.max(0,2500-(Date.now()-start)));
   });
 
   function igIcon(size){
@@ -147,16 +159,31 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
     svg.append(r,c,d);return svg;
   }
 
-  function show(item){
+  // onDismiss runs when the visitor closes the popup without using its links.
+  function show(item,onDismiss){
     if(document.querySelector('.aark-popup-overlay'))return;
     store(VISIT_KEY,'1');
     const ig=item.kind==='instagram';
     const before=document.activeElement;
     const overlay=el('div','aark-popup-overlay');
-    const card=el('div','aark-popup-card'+(ig?' is-instagram':''));
+    const card=el('div','aark-popup-card'+(ig?' is-instagram':'')+(item.kind==='poster'?' is-poster':''));
     card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','aark-popup-title');
     const closeBtn=el('button','aark-popup-close','×');closeBtn.type='button';closeBtn.setAttribute('aria-label','Close');
     card.appendChild(closeBtn);
+    const link=(cls,text,href)=>{const a=el('a',cls,text);a.href=href;if(/^https:/i.test(href)){a.target='_blank';a.rel='noopener'}a.addEventListener('click',()=>close(true));return a};
+    if(item.kind==='poster'){
+      // The poster is one image; the whole image and both buttons are links.
+      card.removeAttribute('aria-labelledby');card.setAttribute('aria-label',item.title);
+      const img=el('img');img.src=item.image;img.srcset=item.srcset;img.sizes='(max-width: 480px) 92vw, 440px';img.width=1080;img.height=1350;img.alt=item.alt;
+      const pic=link('aark-popup-poster','',item.link);pic.appendChild(img);
+      const row=el('div','aark-popup-poster-actions');
+      row.append(link('aark-popup-poster-apply',item.buttonText+' ↗',item.link),link('aark-popup-poster-visit',item.secondText,item.secondLink));
+      card.append(pic,row);overlay.appendChild(card);
+      // Open once the image is ready, so the card never appears empty; if it
+      // cannot load, skip straight to what would follow it.
+      (img.decode?img.decode():Promise.resolve()).then(open,()=>{document.removeEventListener('keydown',onKey);if(onDismiss)onDismiss()});
+      return wire();
+    }
     if(ig){
       const head=el('div','aark-popup-ig-head');
       const badge=el('span','aark-popup-ig-icon');badge.appendChild(igIcon(34));
@@ -169,25 +196,31 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
     body.appendChild(el('p','aark-popup-msg',item.message||''));
     if(item.link){
       const row=el('div','aark-popup-actions');
-      const a=el('a','button button-primary'+(ig?' aark-popup-ig-btn':''),item.buttonText||'Learn more');a.href=item.link;
-      if(/^https:/i.test(item.link)){a.target='_blank';a.rel='noopener'}
-      row.appendChild(a);
+      row.appendChild(link('button button-primary'+(ig?' aark-popup-ig-btn':''),item.buttonText||'Learn more',item.link));
       if(ig){const later=el('button','aark-popup-later','Maybe later');later.type='button';later.addEventListener('click',()=>close());row.appendChild(later)}
       body.appendChild(row);
     }
-    if(!ig){
-      const follow=el('a','aark-popup-follow','Follow us on Instagram for more updates');
-      follow.href=IG;follow.target='_blank';follow.rel='noopener';
-      body.appendChild(follow);
+    if(!ig)body.appendChild(link('aark-popup-follow','Follow us on Instagram for more updates',IG));
+    card.appendChild(body);overlay.appendChild(card);
+    open();
+    return wire();
+    function open(){
+      if(!overlay.isConnected)document.body.appendChild(overlay);
+      requestAnimationFrame(()=>overlay.classList.add('is-open'));
+      closeBtn.focus({preventScroll:true});
     }
-    card.appendChild(body);overlay.appendChild(card);document.body.appendChild(overlay);
-    requestAnimationFrame(()=>overlay.classList.add('is-open'));
-    closeBtn.focus({preventScroll:true});
-    function close(){overlay.remove();document.removeEventListener('keydown',onKey);if(before&&before.focus)before.focus({preventScroll:true})}
+    function close(used){
+      if(!overlay.isConnected)return;
+      overlay.remove();document.removeEventListener('keydown',onKey);
+      if(before&&before.focus)before.focus({preventScroll:true});
+      if(!used&&onDismiss)onDismiss();
+    }
     function onKey(e){if(e.key==='Escape')close()}
-    closeBtn.addEventListener('click',close);
-    overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
-    document.addEventListener('keydown',onKey);
+    function wire(){
+      closeBtn.addEventListener('click',()=>close());
+      overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+      document.addEventListener('keydown',onKey);
+    }
   }
 })();
 

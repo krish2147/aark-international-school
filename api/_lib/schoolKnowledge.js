@@ -56,7 +56,7 @@ const SCHOOL_FACTS = `
 ## Learning
 - One continuous K–12 Learning Journey: Nursery (safe, playful start), Kindergarten (stories and play, language and creativity), Grades 1–2 (core skills and confidence), Grades 3–5 (hands-on STEM projects), Grades 6–8 (technology, labs, robotics and leadership), Grades 9–10 (focused preparation for CBSE milestones, with mentoring), Grades 11–12 (independence and future pathways).
 - Approach: project-based and CBSE-aligned, concept-based, activity-based and child-friendly; inquiry before instruction; mastery over speed; reflection at the end of every unit.
-- Beyond academics: swimming, karate and skating at different age levels; visual and performing arts; farming and situational learning; yoga and meditation; cultural, library, science-lab and creative activities; personality development.
+- Beyond academics: swimming, basketball, karate and skating at different age levels; visual and performing arts; farming and situational learning; yoga and meditation; cultural, library, science-lab and creative activities; personality development.
 - Vision: a happy, active, safe and home-like atmosphere where children learn life values and grow into responsible global citizens. Mission: academic excellence and character development in a caring environment.
 
 ## Campus
