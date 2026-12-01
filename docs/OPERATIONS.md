@@ -135,8 +135,7 @@ simply show without edits.
 
 ## 10. Popups
 
-**Popups** (Admin → Popups): once per visit (browser tab), a few seconds after the first page
-opens; never in the admin or edit mode. The first popup is the newest live admin popup or, with
+**Popups** (Admin → Popups): once per visit (browser tab), as soon as the first page opens; never in the admin or edit mode. The first popup is the newest live admin popup or, with
 none live, the built-in **admissions poster** (`assets/posters/admissions-2027-28-*.webp`, with
 "Apply now" going to the admission portal and "Book a visit" to the visit form; `?popup=poster`
 previews it). When the visitor closes it, a "Follow us on Instagram" popup follows

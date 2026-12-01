@@ -109,7 +109,7 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   bar.addEventListener('touchcancel',resume,{passive:true});
 })();
 
-/* Site popups, once per visit (browser tab), a moment after the first page
+/* Site popups, once per visit (browser tab), as soon as the first page
    opens; never in the admin or in edit mode.
    1. If the admin's "Popups" tab has a live popup (admissions, scheme, event or
       notice), the newest one is shown, with a "follow us on Instagram" line.
@@ -131,13 +131,14 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   const POSTER={kind:'poster',title:'Admissions open for 2027–28',
     image:'/assets/posters/admissions-2027-28-720.webp',
     srcset:'/assets/posters/admissions-2027-28-720.webp 720w, /assets/posters/admissions-2027-28-1080.webp 1080w',
-    alt:'Admissions open for 2027–28 at AARK International School. Every child arrives with a story. Every child is unique, and so is the way they learn. Students in AARK uniform on podiums showing karate, skating, basketball and swimming, and a young child with a globe. CBSE, Play Group to Grade 12, Sevasi, Vadodara. Call +91 99091 15550.',
+    alt:'Admissions open for 2027–28 at AARK International School. Every child arrives with a story. Every child is unique, and so is the way they learn. Students in AARK uniform on podiums: a young child with a globe and books in the centre, with karate, skating, basketball and swimming around. CBSE, Play Group to Grade 12, Sevasi, Vadodara. Call +91 99091 15550.',
     buttonText:'Apply now',link:'https://aarkintschool-forms.zeroq.net',
     secondText:'Book a visit',secondLink:'/index.html#visit'};
 
   const preview=params.get('popup');
   if(!preview&&store(VISIT_KEY))return;
-  const start=Date.now();
+  // Start loading the poster now, while the live popups are being checked.
+  if(!preview&&POSTER){const pre=new Image();pre.sizes='(max-width: 480px) 92vw, 440px';pre.srcset=POSTER.srcset;pre.src=POSTER.image}
   fetch('/api/content/events').then(r=>r.json()).catch(()=>null).then(data=>{
     const items=data&&data.ok&&data.items||[];
     // ?popup=<id> (the admin's Preview link) shows that popup now, live or not;
@@ -146,8 +147,8 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
     if(preview){const it=preview==='instagram'?INSTAGRAM:preview==='poster'?POSTER:items.find(i=>i.id===preview);if(it)show(it);return}
     const live=items.filter(i=>i.active);
     const first=live[live.length-1]||POSTER;
-    const next=()=>{document.documentElement.classList.add('aark-popup-pending');setTimeout(()=>{document.documentElement.classList.remove('aark-popup-pending');show(INSTAGRAM)},700)};
-    setTimeout(()=>{if(!store(VISIT_KEY))first?show(first,next):show(INSTAGRAM)},Math.max(0,2500-(Date.now()-start)));
+    const next=()=>{document.documentElement.classList.add('aark-popup-pending');setTimeout(()=>{document.documentElement.classList.remove('aark-popup-pending');show(INSTAGRAM)},350)};
+    if(!store(VISIT_KEY))first?show(first,next):show(INSTAGRAM);
   });
 
   function igIcon(size){
