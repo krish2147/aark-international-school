@@ -6,10 +6,10 @@
   if(!grid) return;
   const slug=t=>String(t||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
-  // Event buttons: "All" plus one per event, in the order events first appear
-  // (photos added in the admin come first, so the newest event leads). A photo
-  // added under an existing event name joins that event's button.
-  const bar=document.querySelector('.gallery-filter');
+  // Event filter: a dropdown with "All photos" plus one option per event, in the
+  // order events first appear (photos added in the admin come first, so the
+  // newest event leads). A photo added under an existing event name joins it.
+  const bar=document.querySelector('#gallery-event');
   let current=new URLSearchParams(location.search).get('event')||'all';
   function buildFilter(){
     if(!bar) return;
@@ -21,18 +21,16 @@
     if(current!=='all'&&!events.has(current)) current='all';
     const total=grid.querySelectorAll('figure[data-event]').length;
     bar.innerHTML=[['all',{label:'All photos',n:total}],...events].map(([k,e])=>
-      `<button type="button" data-filter="${esc(k)}" aria-pressed="${k===current}">${esc(e.label)} <span>${e.n}</span></button>`).join('');
+      `<option value="${esc(k)}">${esc(e.label)} (${e.n})</option>`).join('');
     apply();
   }
   function apply(){
     grid.querySelectorAll('figure[data-event]').forEach(f=>{ f.hidden=current!=='all'&&f.dataset.event!==current; });
     grid.classList.toggle('is-filtered',current!=='all');
-    if(bar) bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===current)));
+    if(bar) bar.value=current;
   }
-  if(bar) bar.addEventListener('click',e=>{
-    const b=e.target.closest('button[data-filter]');
-    if(!b) return;
-    current=b.dataset.filter;
+  if(bar) bar.addEventListener('change',()=>{
+    current=bar.value;
     apply();
     const u=new URL(location.href);
     if(current==='all') u.searchParams.delete('event'); else u.searchParams.set('event',current);
