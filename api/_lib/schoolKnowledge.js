@@ -36,14 +36,15 @@ const SCHOOL_FACTS = `
 - Documents (published list): application form, birth certificate, Aadhaar documents, residential proof, immunisation details, and previous-school records where applicable.
 
 ## Fees 2027–28 (annual; new student total includes the one-time admission fee, existing students do not pay it again)
-- Play Group ₹66,840 (new students).
+- Play Group is not in the 2027–28 CBSE fee structure; ask the admissions office about Play Group fees.
 - Nursery, Junior KG, Senior KG: ₹95,008 new / ₹90,584 existing.
 - Grade I: ₹1,08,900 (new). Grades II–V: ₹1,08,900 new / ₹1,03,984 existing.
-- Grades VI–VIII: ₹1,26,916 new / ₹1,22,000 existing.
+- Grade VI: ₹1,10,900 new / ₹1,05,984 existing.
+- Grades VII–VIII: ₹1,26,916 new / ₹1,22,000 existing.
 - Grades IX–X: ₹1,37,916 new / ₹1,33,000 existing.
 - Grades XI–XII Science: ₹1,99,916 new / ₹1,95,000 existing. Grade XI Humanities: ₹1,49,916 new / ₹1,45,000 existing.
-- Components: tuition, activity, meals, concept enhancement (Grades VI–XII), admission fee (one month's tuition), imprest.
-- Included: meals, adventure zone, all sports during school hours. Not included: transport, uniform, swimming costume, karate uniform, skates.
+- Components: tuition, activity, meals, concept enhancement (Grades VII–XII), admission fee (one month's tuition), imprest.
+- Not included: transport, uniform, swimming costume, karate uniform, skates.
 - Online admission form fee: ₹1,000. Fees are subject to the Fee Regulation Committee (FRC), Vadodara.
 - An ECS (NACH) mandate (automatic bank debit) for fee payment is mandatory; families complete it at the time of admission.
 - The payment schedule and any other charges must be confirmed with the admissions office before paying.
