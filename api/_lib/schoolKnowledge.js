@@ -36,7 +36,7 @@ const SCHOOL_FACTS = `
 - Documents (published list): application form, birth certificate, Aadhaar documents, residential proof, immunisation details, and previous-school records where applicable.
 
 ## Fees 2027–28 (annual; new student total includes the one-time admission fee, existing students do not pay it again)
-- Play Group is not in the 2027–28 CBSE fee structure; ask the admissions office about Play Group fees.
+- AARK admits Nursery to Grade 12; there is no Play Group.
 - Nursery, Junior KG, Senior KG: ₹95,008 new / ₹90,584 existing.
 - Grade I: ₹1,08,900 (new). Grades II–V: ₹1,08,900 new / ₹1,03,984 existing.
 - Grade VI: ₹1,10,900 new / ₹1,05,984 existing.
