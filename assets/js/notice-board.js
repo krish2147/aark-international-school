@@ -22,7 +22,7 @@
   // Standing notices and the official 2026–27 school calendar.
   const base = [
     { id: 'adm', kind: 'admission', title: 'Admissions open for 2027–28', message: 'Apply online for Nursery to Grade 8. Grades 9–12: please apply at the school.', link: 'admissions.html', date: '2026-11-29', cta: 'Apply now' },
-    { id: 'fees', kind: 'notice', title: '2027–28 fee structure', message: 'The full fee structure is published. Download the PDF from the Admissions page.', link: 'admissions.html#fees', date: '2026-11-30', cta: 'See fees' },
+    { id: 'fees', kind: 'notice', title: '2027–28 fee structure', message: 'The full fee structure is published on the Admissions page.', link: 'admissions.html#fees', date: '2026-11-30', cta: 'See fees' },
   ];
   // Animated illustrations (assets/illustrations) for each calendar event.
   const I = 'assets/illustrations/';
