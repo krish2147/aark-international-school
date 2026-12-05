@@ -46,9 +46,9 @@ window.SAHAY_ANSWERS = {
       chip: 'Documents',
       strong: ['document*', 'aadhaar', 'aadhar', 'birth certificate', 'दस्तावेज', 'डॉक्यूमेंट', 'दस्तावेज़', 'દસ્તાવેજ', 'ડોક્યુમેન્ટ'],
       words: ['papers', 'certificate*', 'proof', 'kagaz', 'कागज', 'आधार', 'કાગળ', 'આધાર'],
-      en: 'Please keep these ready:\n- Application form\n- Birth certificate\n- Aadhaar documents\n- Residential proof\n- Immunisation details\n- Previous-school records, where applicable\n\nUse the child\'s name exactly as on the birth certificate or passport. Details: /admissions.html',
-      hi: 'कृपया ये दस्तावेज़ तैयार रखें:\n- आवेदन फॉर्म\n- जन्म प्रमाणपत्र\n- आधार दस्तावेज़\n- निवास का प्रमाण\n- टीकाकरण का विवरण\n- पिछले स्कूल के रिकॉर्ड (जहाँ लागू हो)\n\nबच्चे का नाम ठीक वैसा ही लिखें जैसा जन्म प्रमाणपत्र या पासपोर्ट में है। विवरण: /admissions.html',
-      gu: 'કૃપા કરીને આ દસ્તાવેજો તૈયાર રાખો:\n- અરજી ફોર્મ\n- જન્મ પ્રમાણપત્ર\n- આધાર દસ્તાવેજો\n- રહેઠાણનો પુરાવો\n- રસીકરણની વિગતો\n- અગાઉની શાળાના રેકોર્ડ (જ્યાં લાગુ પડે)\n\nબાળકનું નામ જન્મ પ્રમાણપત્ર અથવા પાસપોર્ટમાં હોય તે જ રીતે લખો. વિગતો: /admissions.html',
+      en: 'Please keep these ready:\n- Application form\n- Birth certificate\n- Aadhaar documents\n- Residential proof\n- Immunisation details\n- Previous-school records, where applicable\n\nUse the child\'s name exactly as on the birth certificate and Aadhaar card; the name must match in both documents. Details: /admissions.html',
+      hi: 'कृपया ये दस्तावेज़ तैयार रखें:\n- आवेदन फॉर्म\n- जन्म प्रमाणपत्र\n- आधार दस्तावेज़\n- निवास का प्रमाण\n- टीकाकरण का विवरण\n- पिछले स्कूल के रिकॉर्ड (जहाँ लागू हो)\n\nबच्चे का नाम ठीक वैसा ही लिखें जैसा जन्म प्रमाणपत्र और आधार कार्ड में है; दोनों दस्तावेज़ों में नाम एक जैसा होना चाहिए। विवरण: /admissions.html',
+      gu: 'કૃપા કરીને આ દસ્તાવેજો તૈયાર રાખો:\n- અરજી ફોર્મ\n- જન્મ પ્રમાણપત્ર\n- આધાર દસ્તાવેજો\n- રહેઠાણનો પુરાવો\n- રસીકરણની વિગતો\n- અગાઉની શાળાના રેકોર્ડ (જ્યાં લાગુ પડે)\n\nબાળકનું નામ જન્મ પ્રમાણપત્ર અને આધાર કાર્ડમાં હોય તે જ રીતે લખો; બંને દસ્તાવેજોમાં નામ એકસરખું હોવું જોઈએ. વિગતો: /admissions.html',
       next: ['apply', 'age']
     },
     visit: {

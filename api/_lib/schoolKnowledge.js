@@ -32,7 +32,7 @@ const SCHOOL_FACTS = `
 - Online applications: Nursery to Grade 8, through the official admission portal (https://aarkintschool-forms.zeroq.net). For Grades 9–12, the admission procedure is completed at the school.
 - Steps: (1) Visit the campus, recommended before applying; (2) Apply online and pay the ₹1,000 non-refundable application processing fee; (3) a short, friendly interaction with the school, not a high-stakes exam; (4) receive the result, complete formalities (including the mandatory ECS (NACH) mandate for fees) and confirm the seat.
 - Submitting the form does not by itself confirm admission. Final admission depends on the admission criteria, formalities and seat availability.
-- Before applying: use the child's name exactly as on the Birth Certificate or Passport; keep student and parent documents ready; keep the payment receipt and required hard copies.
+- Before applying: use the child's name exactly as on the Birth Certificate and Aadhaar card, and the name must match in both documents; keep student and parent documents ready; keep the payment receipt and required hard copies.
 - Documents (published list): application form, birth certificate, Aadhaar documents, residential proof, immunisation details, and previous-school records where applicable.
 
 ## Fees 2027–28 (annual; new student total includes the one-time admission fee, existing students do not pay it again)
