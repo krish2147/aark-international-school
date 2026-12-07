@@ -92,6 +92,17 @@ Forms show the check automatically; confirmation emails to parents start once it
 
 **Photos.** Site photos are WebP in two sizes (`name.webp` up to 1280 px, `name-640.webp` for phones). To replace a photo, keep both files and the same names.
 
+## Domain and DNS (theaarkinternational.com)
+
+- **Registrar:** GoDaddy (the school owner's account). **DNS:** Vercel (team Domains → theaarkinternational.com → DNS Records), nameservers `ns1.vercel-dns.com` and `ns2.vercel-dns.com`.
+- **Main address:** `https://theaarkinternational.com` (no www); `www` should redirect to it (308) in Project → Settings → Domains. Canonical links and the sitemap use the no-www address.
+- **Website records** are managed automatically by Vercel (ALIAS on `@` and `*`, CAA for the certificate).
+- **School email (Google Workspace) — do not remove:**
+  - MX `@`: `aspmx.l.google.com` (1), `alt1.aspmx.l.google.com` (5), `alt2.aspmx.l.google.com` (5), `alt3.aspmx.l.google.com` (10), `alt4.aspmx.l.google.com` (10)
+  - TXT `@`: `v=spf1 include:_spf.google.com ~all`
+  - TXT `_dmarc`: `v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:64fe0702443947d9a5916c833b6eae18@dmarc-reports.cloudflare.net,mailto:dmarc_rua@onsecureserver.net;`
+- **Before the move (December 2026)** DNS was on the old web developer's Cloudflare account (nameservers `art.ns.cloudflare.com`, `maeve.ns.cloudflare.com`) and the site was WordPress. Setting those nameservers back in GoDaddy undoes the move. The old WordPress page addresses redirect to the new pages (`vercel.json`).
+
 **Fee structure.** The 2027–28 fee sheet on `admissions.html#fees` is on the page only (no PDF download). As a deterrent it cannot be right-clicked, copied, dragged or printed, and it blurs while the window is out of focus or Print Screen is pressed (`assets/js/admissions.js`). A web page cannot fully stop screenshots, especially on phones. When fees change, update the sheet and `assets/js/sahay-answers.js`.
 
 **Official documents.** The PDFs linked from the Mandatory Public Disclosure page live in `assets/docs/`. To update one (e.g. a renewed fire certificate), replace the file with the same name and redeploy. The SMC list is published with members' personal mobile numbers removed; if the school sends a new SMC list, remove personal numbers the same way before publishing.
