@@ -119,3 +119,5 @@
 
 /* keep the assistant out of the way while the phone menu is open */
 body:has(#mobile-menu:not([hidden])) .ac-nudge,body:has(#mobile-menu:not([hidden])) .ac-launch,body:has(#mobile-menu:not([hidden])) .to-top{display:none!important}
+/* The greeting bubble steps aside while the footer's last row is on screen (chat-widget.js). */
+.ac-at-footer .ac-nudge{display:none!important}

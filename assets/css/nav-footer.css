@@ -136,6 +136,10 @@
 .to-top:focus-visible{outline:3px solid #fac803;outline-offset:3px}
 .to-top svg{width:20px;height:20px}
 @media (max-width:560px){.to-top{width:42px;height:42px;right:calc(24px + env(safe-area-inset-right));bottom:calc(115px + env(safe-area-inset-bottom))}}
+/* Keep the last footer row (copyright and Privacy/Policies links) clear of the
+   Sahay and back-to-top buttons in the bottom-right corner. */
+@media (max-width:1439px){.footer-lower nav{margin-right:118px}}
+@media (max-width:700px){.footer-lower nav{margin-right:0}.footer-lower>*{max-width:calc(100% - 72px)}}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
 @media print{.to-top{display:none}}
 

@@ -346,6 +346,12 @@
     };
     setTimeout(showNudge, 4000);
   }
+  // Step aside while the footer's last row (Privacy, Policies…) is on screen, so the
+  // bubble never covers those links at the bottom of the page.
+  var footerLower = document.querySelector('.footer-lower');
+  if (footerLower && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) { root.classList.toggle('ac-at-footer', entries[0].isIntersecting); }).observe(footerLower);
+  }
   root.querySelector('.ac-nudge-open').addEventListener('click', function () { hideNudge(); open(); });
   root.querySelector('.ac-nudge-x').addEventListener('click', hideNudge);
 

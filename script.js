@@ -250,15 +250,26 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
   btn.tabIndex=-1;
   document.body.appendChild(btn);
-  let shown=false;
+  let shown=false,formInView=false;
   function update(){
-    const want=scrollY>innerHeight*0.8;
+    const want=scrollY>innerHeight*0.8&&!formInView;
     if(want===shown)return;
     shown=want;
     btn.classList.toggle('is-shown',want);
     btn.tabIndex=want?0:-1;
   }
   addEventListener('scroll',update,{passive:true});
+  // Hidden while a form (campus visit, admission, careers) is on screen, so it
+  // never sits on a field or on the form's send button.
+  if('IntersectionObserver' in window){
+    const onScreen=new Set();
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>e.isIntersecting?onScreen.add(e.target):onScreen.delete(e.target));
+      formInView=onScreen.size>0;
+      update();
+    });
+    document.querySelectorAll('form[data-school-form]').forEach(f=>io.observe(f));
+  }
   update();
   btn.addEventListener('click',()=>{
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
