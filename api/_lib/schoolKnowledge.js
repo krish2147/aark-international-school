@@ -19,7 +19,7 @@ const SCHOOL_FACTS = `
 - Curriculum frameworks: CBSE, following NEP and NCF standards.
 
 ## Contact
-- Address: Nr. Shyam Icon, Bhayli-Sevasi Ring Road, Sevasi, Vadodara, Gujarat 391101.
+- Address: Nr. Shyam Icon, Bhayli-Sevasi Canal Road, Sevasi, Vadodara, Gujarat 391101.
 - Phone: +91 99091 15550
 - Email: info@theaarkinternational.com
 - Office hours: 9:00 AM – 12:00 PM.
