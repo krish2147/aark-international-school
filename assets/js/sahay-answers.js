@@ -64,9 +64,9 @@ window.SAHAY_ANSWERS = {
       chip: 'Contact & address',
       strong: ['contact', 'phone', 'address', 'location', 'email', 'directions', 'sampark', 'संपर्क', 'पता', 'फोन', 'फ़ोन', 'સંપર્ક', 'સરનામું', 'ફોન'],
       words: ['number', 'call', 'where', 'map', 'office hours', 'kahan', 'kya', 'नंबर', 'कहाँ', 'कहां', 'નંબર', 'ક્યાં'],
-      en: 'AARK International School\nNr. Shyam Icon, Bhayli-Sevasi Canal Road, Sevasi, Vadodara, Gujarat 391101\n- Phone: +91 99091 15550\n- Email: info@theaarkinternational.com\n- Office hours: 9:00 AM – 12:00 PM\n\nMap and directions: /index.html#visit',
-      hi: 'AARK International School\nश्याम आइकन के पास, भायली–सेवासी कैनाल रोड, सेवासी, वडोदरा, गुजरात 391101\n- फोन: +91 99091 15550\n- ईमेल: info@theaarkinternational.com\n- ऑफिस का समय: सुबह 9 से दोपहर 12 बजे\n\nनक्शा और रास्ता: /index.html#visit',
-      gu: 'AARK International School\nશ્યામ આઇકન પાસે, ભાયલી–સેવાસી કેનાલ રોડ, સેવાસી, વડોદરા, ગુજરાત 391101\n- ફોન: +91 99091 15550\n- ઇમેઇલ: info@theaarkinternational.com\n- ઓફિસનો સમય: સવારે 9 થી બપોરે 12\n\nનકશો અને રસ્તો: /index.html#visit',
+      en: 'AARK International School\nNr. Shyam Icon, Bhayli-Sevasi Ring Road, Sevasi, Vadodara, Gujarat 391101\n- Phone: +91 99091 15550\n- Email: info@theaarkinternational.com\n- Office hours: 9:00 AM – 12:00 PM\n\nMap and directions: /index.html#visit',
+      hi: 'AARK International School\nश्याम आइकन के पास, भायली–सेवासी रिंग रोड, सेवासी, वडोदरा, गुजरात 391101\n- फोन: +91 99091 15550\n- ईमेल: info@theaarkinternational.com\n- ऑफिस का समय: सुबह 9 से दोपहर 12 बजे\n\nनक्शा और रास्ता: /index.html#visit',
+      gu: 'AARK International School\nશ્યામ આઇકન પાસે, ભાયલી–સેવાસી રિંગ રોડ, સેવાસી, વડોદરા, ગુજરાત 391101\n- ફોન: +91 99091 15550\n- ઇમેઇલ: info@theaarkinternational.com\n- ઓફિસનો સમય: સવારે 9 થી બપોરે 12\n\nનકશો અને રસ્તો: /index.html#visit',
       next: ['visit', 'timings']
     },
     transport: {
