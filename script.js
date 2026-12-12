@@ -135,6 +135,9 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
     alt:'Admissions open for 2027–28 at AARK International School. Every child arrives with a story. Every child is unique, and so is the way they learn. Students in AARK uniform on podiums: a young child with a globe and books in the centre, with karate, skating, basketball and swimming around. CBSE, Nursery to Grade 12, Sevasi, Vadodara. Call +91 99091 15550.',
     buttonText:'Apply now',link:'https://aarkintschool-forms.zeroq.net',
     secondText:'Book a visit',secondLink:'/index.html#visit'};
+  // On phones the poster shows about 380px wide, so the 720px file is still sharp
+  // and loads in about half the time of the 1080px one.
+  if(POSTER&&innerWidth<=480)POSTER.srcset='/assets/posters/admissions-2027-28-720.webp 720w';
 
   const preview=params.get('popup');
   if(!preview&&store(VISIT_KEY))return;
