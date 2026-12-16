@@ -137,7 +137,9 @@ h1.v2-hero-title{font-size:var(--v2-text-hero);line-height:1.06;letter-spacing:-
 .lm-item figcaption{position:absolute;left:10px;bottom:10px;padding:5px 12px;border-radius:999px;background:rgba(27,22,48,.72);color:#fff;font-size:13px;font-weight:600}
 .v2-life-marquee.is-running .lm-track{animation:lm-slide var(--lm-dur,60s) linear infinite}
 .v2-life-marquee.is-running .lm-reverse .lm-track{animation-direction:reverse}
-.lm-row:hover .lm-track,.lm-row.is-held .lm-track{animation-play-state:paused}
+.lm-row:hover .lm-track,.lm-row.is-held .lm-track,.v2-life-marquee.is-paused .lm-track{animation-play-state:paused}
+.lm-toggle{display:block;margin:14px auto 0;padding:8px 16px;border:1px solid var(--v2-color-line,#e4dfd6);border-radius:999px;background:#fff;color:var(--v2-color-text,#1d1a28);font:600 13px/1.2 var(--v2-font-body,inherit);cursor:pointer}
+.lm-toggle:focus-visible{outline:2px solid var(--v2-color-accent,#d9653a);outline-offset:2px}
 @keyframes lm-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){
   .v2-life-marquee{-webkit-mask-image:none;mask-image:none}

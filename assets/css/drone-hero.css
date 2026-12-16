@@ -23,3 +23,9 @@
 @media(min-width:701px){.dh-content{padding-inline:var(--v2-gutter-tablet)}}
 @media(max-width:560px){.dh-lead{font-size:15px;margin-top:12px}.dh-actions{gap:10px;margin-top:20px}.dh-actions .v2-btn{flex:1 1 0;padding:12px 10px;font-size:14px;white-space:nowrap}.dh-facts{display:none}}
 @media(prefers-reduced-motion:reduce){.dh-video{display:none}}
+
+/* Admissions-open link above the hero title (brief task A03) */
+.dh-admit{display:inline-flex;align-items:center;gap:8px;margin:0 auto 14px;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:14px;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dh-admit:hover{background:rgba(255,255,255,.24)}
+.dh-admit:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.dh-admit-dot{width:8px;height:8px;border-radius:50%;background:#f6b23c;box-shadow:0 0 0 4px rgba(246,178,60,.25)}

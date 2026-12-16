@@ -107,6 +107,27 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   bar.addEventListener('touchstart',pause,{passive:true});
   bar.addEventListener('touchend',resume,{passive:true});
   bar.addEventListener('touchcancel',resume,{passive:true});
+  // visible pause/play button: stops the bar until pressed again (WCAG 2.2.2)
+  const toggle=bar.querySelector('.utility-toggle');
+  toggle?.addEventListener('click',()=>{
+    const stopped=bar.classList.toggle('is-stopped');
+    toggle.setAttribute('aria-pressed',String(stopped));
+    toggle.setAttribute('aria-label',stopped?'Play the moving information bar':'Pause the moving information bar');
+    toggle.firstElementChild.textContent=stopped?'▶':'❚❚';
+  });
+})();
+
+/* Mobile call/visit bar (brief task A04): a fixed bar at the bottom of
+   phone screens with the two actions parents use most. Hidden on wider
+   screens by CSS. No WhatsApp button: the school asked for none. */
+(function(){
+  if(document.querySelector('.mobile-cta'))return;
+  const nav=document.createElement('nav');
+  nav.className='mobile-cta';
+  nav.setAttribute('aria-label','Quick contact');
+  nav.innerHTML='<a href="tel:+919909115550" class="mobile-cta-call"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>Call School</a><a href="index.html#visit" class="mobile-cta-visit">Book a Campus Visit</a>';
+  document.body.appendChild(nav);
+  document.body.classList.add('has-mobile-cta');
 })();
 
 /* Site popups, once per visit (browser tab), as soon as the first page
