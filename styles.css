@@ -306,3 +306,5 @@ img[src*="18-cultural-dress"]{object-position:center 18% !important}
 .gallery-filter select:hover{border-color:var(--v2-color-accent,#d9653a)}
 .gallery-filter select:focus-visible{outline:3px solid var(--v2-color-signal,#fac803);outline-offset:2px}
 @media(max-width:640px){.gallery-filter-select{flex:1;min-width:0}.gallery-filter select{width:100%;min-width:0}}
+
+.school-enquiry-form .req{color:#d9653a}

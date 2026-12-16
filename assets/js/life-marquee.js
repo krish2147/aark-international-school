@@ -47,6 +47,16 @@
   });
   box.querySelectorAll('img').forEach(img => img.addEventListener('load', setSpeed, { once: true }));
 
+  // a visible pause control, so anyone can stop the motion (WCAG 2.2.2)
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'lm-toggle';
+  toggle.setAttribute('aria-pressed', 'false');
+  const label = () => { const p = box.classList.contains('is-paused'); toggle.textContent = p ? '▶ Play photos' : '❚❚ Pause photos'; toggle.setAttribute('aria-pressed', String(p)); };
+  toggle.addEventListener('click', () => { box.classList.toggle('is-paused'); label(); });
+  label();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) box.after(toggle);
+
   if ('IntersectionObserver' in window) {
     // photos further along a row start off-screen, where lazy loading would
     // leave them blank until they slide in: load the lot once the section is near
