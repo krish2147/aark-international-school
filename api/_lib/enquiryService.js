@@ -8,6 +8,18 @@ const FALLBACK = `Please call the school on ${SCHOOL_PHONE} or email info@theaar
 // Limits for the public endpoint (per client IP / per recipient address).
 const LIMITS = { perIp: [5, 600], perIpDay: [20, 86400], replyPerAddress: [1, 86400] };
 
+// One line for the school email: where this enquiry came from (brief A07).
+function sourceLine(a) {
+  if (!a || !Object.keys(a).length) return 'Came from: not recorded';
+  const from = [a.source, a.medium].filter(Boolean).join(' / ') || 'direct visit';
+  return [
+    `Came from: ${from}`,
+    a.campaign ? `campaign ${a.campaign}` : '',
+    a.landing ? `first page ${a.landing}` : '',
+    a.page ? `form on ${a.page}` : '',
+  ].filter(Boolean).join(' · ');
+}
+
 function schoolNotification(record) {
   if (record.type === 'career') {
     return {
@@ -25,6 +37,7 @@ function schoolNotification(record) {
         '',
         'The applicant has been asked to email their CV to info@theaarkinternational.com; reply to this email to contact them.',
         '',
+        sourceLine(record.attribution),
         `Reference: ${record.id}`,
         `Received: ${record.receivedAt}`,
         'Submitted from the school website.',
@@ -42,6 +55,7 @@ function schoolNotification(record) {
       `Grade interested in: ${record.grade}`,
       `Email: ${record.email || '—'}`,
       '',
+      sourceLine(record.attribution),
       `Reference: ${record.id}`,
       `Received: ${record.receivedAt}`,
       'Submitted from the school website.',
@@ -143,6 +157,7 @@ function createEnquiryService({ store, mailer, limiter, turnstile, logger = cons
       grade: value.grade,
       email: value.email,
       ...(value.message ? { message: value.message } : {}),
+      ...(Object.keys(value.attribution || {}).length ? { attribution: value.attribution } : {}),
       status: 'new',
       duplicate: false,
       notification: { status: 'pending' },

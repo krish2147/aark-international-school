@@ -19,6 +19,21 @@ function normalisePhone(raw) {
   return null;
 }
 
+// Campaign attribution sent by the page (brief A07): where the visit came from.
+// Never personal data: UTM tags, the first page of the visit, the referring site
+// and the page the form was sent from. Short single-line values only, with a
+// conservative character set; anything else is dropped.
+const ATTR_KEYS = ['source', 'medium', 'campaign', 'term', 'content', 'landing', 'referrer', 'page'];
+function cleanAttribution(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const out = {};
+  for (const k of ATTR_KEYS) {
+    const v = clean(raw[k], 100).replace(/[^\w .:/+@()&=?%#,-]/g, '').trim();
+    if (v) out[k] = v;
+  }
+  return out;
+}
+
 // Returns { value } or { error } (a message safe to show the parent).
 function validateEnquiry(body) {
   const type = TYPES[body.type] ? body.type : 'admission';
@@ -40,7 +55,7 @@ function validateEnquiry(body) {
   if (!phone) return { error: 'Please enter a valid phone number, for example 98765 43210.' };
   if (email && !EMAIL_RE.test(email)) return { error: 'That email address looks incorrect. Please check it, or leave it blank.' };
 
-  return { value: { type, typeLabel: TYPES[type], name, phone, child: type === 'career' ? '' : child, grade, email, message, requestId } };
+  return { value: { type, typeLabel: TYPES[type], name, phone, child: type === 'career' ? '' : child, grade, email, message, requestId, attribution: cleanAttribution(body.attribution) } };
 }
 
-module.exports = { validateEnquiry, normalisePhone, TYPES };
+module.exports = { validateEnquiry, normalisePhone, cleanAttribution, TYPES };

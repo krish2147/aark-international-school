@@ -243,3 +243,30 @@ test('with Turnstile, applicants get the applicant confirmation, not the parent 
   assert.equal(msg.text, APPLICANT_CONFIRMATION.text);
   assert.doesNotMatch(msg.text, /admissions team/);
 });
+
+test('campaign attribution is kept clean: known keys only, single line, safe characters', () => {
+  const { value } = validateEnquiry(valid({ attribution: {
+    source: 'instagram', medium: 'paid_social', campaign: 'admissions_2027_28',
+    landing: '/admissions.html', page: '/', referrer: 'l.instagram.com',
+    content: 'a\r\nBcc: x@y.com<script>', term: 'x'.repeat(300), gclid: 'should-be-dropped', email: 'parent@example.com',
+  } }));
+  assert.deepEqual(Object.keys(value.attribution).sort(), ['campaign', 'content', 'landing', 'medium', 'page', 'referrer', 'source', 'term']);
+  assert.equal(value.attribution.content, 'a Bcc: x@y.comscript');
+  assert.equal(value.attribution.term.length, 100);
+  assert.deepEqual(validateEnquiry(valid({ attribution: 'utm_source=x' })).value.attribution, {});
+  assert.deepEqual(validateEnquiry(valid({ attribution: ['a'] })).value.attribution, {});
+  assert.deepEqual(validateEnquiry(valid()).value.attribution, {});
+});
+
+test('the school email and the stored enquiry say where the enquiry came from', async () => {
+  const s = setup();
+  await submit(s, valid({ attribution: { source: 'instagram', medium: 'paid_social', campaign: 'admissions_2027_28', landing: '/admissions.html', page: '/' } }));
+  const mail = s.sent.find(m => m.to === 'school');
+  assert.match(mail.text, /Came from: instagram \/ paid_social · campaign admissions_2027_28 · first page \/admissions\.html · form on \//);
+  assert.equal(s.records()[0].attribution.campaign, 'admissions_2027_28');
+
+  const t = setup();
+  await submit(t, valid());
+  assert.match(t.sent.find(m => m.to === 'school').text, /Came from: not recorded/);
+  assert.equal(t.records()[0].attribution, undefined);
+});

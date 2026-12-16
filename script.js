@@ -20,6 +20,27 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   document.querySelectorAll('img[data-fallback]').forEach(img=>{if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))apply(img)});
 })();
 
+/* Campaign attribution (brief A07): where this visit came from, recorded once
+   per tab (sessionStorage) on its first page and sent with an enquiry: UTM tags,
+   the referring site and the first page. No personal data, no click ids stored. */
+(function(){
+  try{
+    if(sessionStorage.getItem('aark_attr'))return;
+    const q=new URLSearchParams(location.search);const a={};
+    for(const k of ['source','medium','campaign','term','content']){const v=q.get('utm_'+k);if(v)a[k]=v.slice(0,100)}
+    let ref='';try{const r=document.referrer&&new URL(document.referrer);if(r&&r.host!==location.host)ref=r.host}catch(e){}
+    if(!a.source){
+      if(q.get('gclid')){a.source='google';a.medium='cpc'}
+      else if(q.get('fbclid')){a.source=/instagram/.test(ref)?'instagram':'facebook';a.medium='social'}
+      else if(ref){a.source=ref.replace(/^(www|m|l|lm)\./,'');a.medium=/(^|\.)(google|bing|yahoo|duckduckgo|ecosia)\./.test(ref)?'organic':'referral'}
+      else a.source='direct';
+    }
+    if(ref)a.referrer=ref;
+    a.landing=location.pathname;
+    sessionStorage.setItem('aark_attr',JSON.stringify(a));
+  }catch(e){}
+})();
+
 /* Enquiry + visit forms → POST /api/enquiry.
    Each form carries a requestId so a double-click or retry is recognised by the
    server and stored once. Turnstile is added only when /api/public-config
@@ -30,6 +51,7 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   const newId=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'';
   const requestIds=new Map(forms.map(f=>[f,newId()]));
   const widgets=new Map();
+  const attribution=()=>{let a={};try{a=JSON.parse(sessionStorage.getItem('aark_attr')||'{}')||{}}catch(e){}a.page=location.pathname;return a};
   const SUCCESS="Thank you — we've received your request and the school team will call you shortly.";
   const successFor=form=>form.dataset.schoolForm==='career'?"Thank you — we've received your application. Please also email your CV to info@theaarkinternational.com.":SUCCESS;
 
@@ -66,7 +88,7 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
       form.reset();setStatus(status,'success',[successFor(form)]);return;
     }
     const field=k=>(data.get(k)||'').toString().trim();
-    const kind=form.dataset.schoolForm;const payload={type:kind==='visit'||kind==='career'?kind:'admission',name:field('name'),phone:field('phone'),child:field('child'),grade:field('grade'),email:field('email'),message:field('message'),company:'',requestId:requestIds.get(form)};
+    const kind=form.dataset.schoolForm;const payload={type:kind==='visit'||kind==='career'?kind:'admission',name:field('name'),phone:field('phone'),child:field('child'),grade:field('grade'),email:field('email'),message:field('message'),company:'',requestId:requestIds.get(form),attribution:attribution()};
     if(!payload.name||!payload.phone||!payload.grade){setStatus(status,'error',['Please fill in the required fields.']);return}
     if(widgets.has(form))payload.turnstileToken=window.turnstile.getResponse(widgets.get(form))||'';
     if(submitBtn)submitBtn.disabled=true;
