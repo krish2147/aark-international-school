@@ -280,6 +280,47 @@ const siteHeader=document.querySelector('.site-header');function updateStickyHea
   });
 })();
 
+/* Phone quick-action bar (brief A04): Call School, Book Visit, Admissions, fixed at
+   the bottom of every public page on screens up to 760px (CSS). It steps out of the
+   way while a form is on screen, while the keyboard is open (a field has focus), and
+   while the chat, menu or a popup is open, so it never covers fields or buttons. The
+   footer gets matching bottom space, and the Sahay and back-to-top buttons sit
+   above it while it shows. Not in the admin or in edit mode. */
+(function(){
+  if(/admin\.html$/i.test(location.pathname)||new URLSearchParams(location.search).has('edit'))return;
+  const onHome=/^\/(index\.html)?$/i.test(location.pathname);
+  const icon=d=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+  const bar=document.createElement('nav');
+  bar.className='mbar';
+  bar.setAttribute('aria-label','Quick actions');
+  bar.innerHTML=
+    '<a class="mbar-call" href="tel:+919909115550" data-track="click_to_call">'+icon('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>')+'<span>Call School</span></a>'+
+    '<a class="mbar-visit" href="'+(onHome?'#visit':'/#visit')+'" data-track="book_visit_bar">'+icon('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>')+'<span>Book Visit</span></a>'+
+    '<a class="mbar-adm" href="admissions.html" data-track="admissions_bar">'+icon('<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>')+'<span>Admissions</span></a>';
+  document.body.appendChild(bar);
+  const html=document.documentElement;
+  const forms=new Set();let typing=false;
+  function update(){
+    const busy=html.classList.contains('aark-editing')||!!document.querySelector('.aark-popup-overlay')||!!document.querySelector('.ac-root.is-open')||(document.getElementById('mobile-menu')&&!document.getElementById('mobile-menu').hidden);
+    const show=!busy&&!typing&&forms.size===0;
+    html.classList.toggle('mbar-on',show);
+    bar.setAttribute('aria-hidden',String(!show));
+    bar.querySelectorAll('a').forEach(a=>{a.tabIndex=show?0:-1});
+  }
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?forms.add(e.target):forms.delete(e.target));update()});
+    document.querySelectorAll('form[data-school-form]').forEach(f=>io.observe(f));
+  }
+  const isField=el=>el&&el.matches&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea,select,[contenteditable="true"]');
+  document.addEventListener('focusin',e=>{if(isField(e.target)){typing=true;update()}});
+  document.addEventListener('focusout',e=>{if(isField(e.target)){typing=false;setTimeout(update,50)}});
+  // the chat, menu and popups open and close without a shared event: re-check when the page changes
+  let queued=false;
+  const soon=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update()})};
+  new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+  update();
+})();
+
 /* Visitor statistics: Vercel Web Analytics (cookie-free, no personal data).
    The script is served by Vercel from this site's own address once Web
    Analytics is switched on for the project; until then it is simply absent. */
