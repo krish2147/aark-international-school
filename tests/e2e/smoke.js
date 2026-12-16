@@ -105,7 +105,7 @@ function serve() {
     for (const href of ids[page].hrefs || []) {
       if (/^(https?:|mailto:|tel:)/.test(href) || !href.includes('#')) continue;
       const [file, frag] = href.split('#');
-      const target = (file || page).split('?')[0];
+      const target = ((file || page).split('?')[0].replace(/^\//, '') || 'index.html');
       if (!frag || frag === 'top') continue;
       if (!ids[target]) { fail(`${page}: link to unknown page ${href}`); continue; }
       if (!ids[target].has(frag)) fail(`${page}: broken anchor ${href}`);

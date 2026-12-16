@@ -193,7 +193,7 @@
             <p>${escapeHtml(cfg.subtitle(item) || '')}</p>
           </div>
           <div class="actions">
-            ${cfg.preview ? `<a class="small-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="index.html?popup=${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Preview</a>` : ''}
+            ${cfg.preview ? `<a class="small-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="/?popup=${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Preview</a>` : ''}
             <button type="button" data-edit>Edit</button>
             <button type="button" data-delete>Delete</button>
           </div>

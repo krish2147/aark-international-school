@@ -52,6 +52,11 @@
   ],
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/about-us",
       "destination": "/about.html",
       "permanent": true
@@ -93,12 +98,12 @@
     },
     {
       "source": "/book-a-campus-visit-aark-international-school-vadodara",
-      "destination": "/index.html#visit",
+      "destination": "/#visit",
       "permanent": true
     },
     {
       "source": "/book-a-campus-visit-aark-international-school-vadodara/",
-      "destination": "/index.html#visit",
+      "destination": "/#visit",
       "permanent": true
     },
     {
@@ -113,12 +118,12 @@
     },
     {
       "source": "/contact-aark-international-school-vadodara-location-enquiry",
-      "destination": "/index.html#visit-form",
+      "destination": "/#visit-form",
       "permanent": true
     },
     {
       "source": "/contact-aark-international-school-vadodara-location-enquiry/",
-      "destination": "/index.html#visit-form",
+      "destination": "/#visit-form",
       "permanent": true
     },
     {
