@@ -23,3 +23,13 @@
 @media(min-width:701px){.dh-content{padding-inline:var(--v2-gutter-tablet)}}
 @media(max-width:560px){.dh-lead{font-size:15px;margin-top:12px}.dh-actions{gap:10px;margin-top:20px}.dh-actions .v2-btn{flex:1 1 0;padding:12px 10px;font-size:14px;white-space:nowrap}.dh-facts{display:none}}
 @media(prefers-reduced-motion:reduce){.dh-video{display:none}}
+/* Admissions bar above the hero (brief A03): static, so it is visible with no animation delay */
+.adm-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;min-height:48px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--v2-gold-500,#fac803);color:#24123a;text-decoration:none;text-align:center;line-height:1.3}
+.adm-bar strong{font-size:16px;font-weight:800;letter-spacing:.01em}
+.adm-bar span{font-size:14px;font-weight:600}
+.adm-bar-go{font-size:18px;transition:transform .2s}
+.adm-bar:hover .adm-bar-go{transform:translateX(3px)}
+.adm-bar:focus-visible{outline:3px solid #24123a;outline-offset:-5px}
+@media(max-width:560px){.dh-actions{flex-direction:column;align-items:stretch;width:100%;max-width:340px}.dh-actions .v2-btn{flex:none;white-space:normal;font-size:15px;padding:13px 16px}}
+@media(prefers-reduced-motion:reduce){.adm-bar-go{transition:none}}
+@media(max-width:420px){.adm-bar{min-height:44px;padding-block:8px;flex-wrap:nowrap}.adm-bar span:not(.adm-bar-go){display:none}.dh-content{padding-top:24px}}
